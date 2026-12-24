@@ -505,6 +505,136 @@ footer .links a{display:block;margin:8px 0}
 }
 @media(prefers-reduced-motion:reduce){.levels-play img,.stories .shot>img{transition:none}.levels-play:hover img,.stories .tile:hover .shot>img{transform:none}}
 
+/* ---- Water pass, Dec 23: one notch below the El Nino draft ---- */
+:root{--sea:#1d5876;--sea-mid:#134766;--sea-deep:#0c2f46;--mist:#dbe8ec}
+.idle,.idle *{animation-play-state:paused!important}
+.edge{position:absolute;left:0;right:0;height:120px;overflow:hidden;pointer-events:none;z-index:1}
+.edge svg{display:block;width:100%;height:100%;overflow:visible}
+.edge path{animation:edgeDrift 18s ease-in-out infinite alternate}
+.edge .e2{animation-duration:24s;animation-direction:alternate-reverse}
+.edge .e3,.edge .ef{animation-duration:21s}
+@keyframes edgeDrift{from{transform:translateX(-44px)}to{transform:translateX(44px)}}
+.edge.low{bottom:-1px}
+.edge.low .e1{fill:rgba(42,104,135,.22)}.edge.low .e2{fill:rgba(29,88,118,.46)}.edge.low .e3{fill:var(--sea)}
+.edge.out{top:-1px;transform:scaleY(-1)}
+.edge.out .e1{fill:rgba(42,104,135,.20)}.edge.out .e2{fill:rgba(19,71,102,.42)}.edge.out .e3{fill:var(--sea-deep)}
+.edge .ef{fill:none;stroke:rgba(246,243,236,.7);stroke-width:2;vector-effect:non-scaling-stroke}
+.edge.sand .e1{fill:rgba(219,232,236,.3)}.edge.sand .e2{fill:rgba(219,232,236,.55)}.edge.sand .e3{fill:var(--cream)}
+.caustic{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;opacity:.15;-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%,#000 70%,transparent);mask-image:linear-gradient(180deg,transparent,#000 24%,#000 70%,transparent)}
+.caustic:before,.caustic:after{content:"";position:absolute;inset:-420px;background:url(assets/water.webp) 0 0/420px;animation:caus 44s linear infinite}
+.caustic:after{background-size:610px;opacity:.6;animation:caus2 60s linear infinite}
+@keyframes caus{to{transform:translate3d(420px,210px,0)}}
+@keyframes caus2{to{transform:translate3d(-305px,305px,0)}}
+.stories,.role,.partners,.storm{position:relative}
+.tides>.wrap,.stories>.wrap,.role>.wrap,.partners>.wrap{z-index:2}
+.stories>.wrap,.role>.wrap,.partners>.wrap{position:relative}
+
+/* the hero water runs straight into the king tides */
+.tides{margin-top:-1px;background:linear-gradient(180deg,var(--sea),var(--sea-mid) 50%,var(--sea-deep))}
+.tides-water,.tide-staff-king{display:none}
+.band{padding:64px 0 0}
+.tides-dates{font-size:clamp(48px,7vw,104px);line-height:1;margin:18px 0 20px}
+.tides-dates span{white-space:nowrap}
+.tides-note{font-size:22px;line-height:1.4}
+.level-list li{padding:14px 18px;border-top:1px solid rgba(184,230,250,.35)}
+.level-list li:nth-child(1){background:rgba(110,168,196,.30)}
+.level-list li:nth-child(2){background:rgba(74,140,174,.26)}
+.level-list li:nth-child(3){background:rgba(40,104,140,.30)}
+.level-list li:nth-child(4){background:rgba(12,47,70,.34)}
+.level-list li:nth-child(5){background:rgba(8,32,50,.62)}
+
+/* storm: rain and birds */
+.storm{overflow:hidden;background:linear-gradient(180deg,var(--sea-deep),#17394e 55%,var(--sea-deep))}
+.storm-photo{min-height:620px}
+.storm-copy{position:relative;z-index:2;padding-top:84px;padding-bottom:150px}
+.rainbox{position:absolute;right:0;top:0;bottom:0;width:58%;overflow:hidden;opacity:.5;-webkit-mask-image:linear-gradient(90deg,transparent,#000 60%);mask-image:linear-gradient(90deg,transparent,#000 60%)}
+.rainwrap{position:absolute;inset:0;overflow:hidden}
+.sea{display:none}
+.rain{position:absolute;left:0;right:0;top:-340px;bottom:-60px;height:auto}
+.rain{position:absolute;left:0;right:0;top:-340px;height:730px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='340' fill='none' stroke='%23cfe9f5' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M70 163l-6 26' stroke-opacity='0.55'/%3E%3Cpath d='M151 20l-4 16' stroke-opacity='0.67'/%3E%3Cpath d='M74 70l-11 44' stroke-opacity='0.49'/%3E%3Cpath d='M196 143l-8 34' stroke-opacity='0.33'/%3E%3Cpath d='M153 260l-7 31' stroke-opacity='0.62'/%3E%3Cpath d='M161 19l-9 37' stroke-opacity='0.55'/%3E%3Cpath d='M83 9l-10 40' stroke-opacity='0.49'/%3E%3Cpath d='M171 264l-9 36' stroke-opacity='0.71'/%3E%3Cpath d='M103 240l-7 28' stroke-opacity='0.72'/%3E%3Cpath d='M205 29l-5 20' stroke-opacity='0.36'/%3E%3Cpath d='M223 131l-8 34' stroke-opacity='0.40'/%3E%3Cpath d='M127 116l-6 26' stroke-opacity='0.54'/%3E%3Cpath d='M143 271l-8 35' stroke-opacity='0.71'/%3E%3Cpath d='M200 297l-8 35' stroke-opacity='0.33'/%3E%3Cpath d='M201 289l-10 41' stroke-opacity='0.53'/%3E%3Cpath d='M170 63l-9 39' stroke-opacity='0.54'/%3E%3Cpath d='M80 19l-10 40' stroke-opacity='0.74'/%3E%3Cpath d='M39 240l-7 27' stroke-opacity='0.33'/%3E%3Cpath d='M82 231l-10 40' stroke-opacity='0.27'/%3E%3Cpath d='M149 13l-9 36' stroke-opacity='0.42'/%3E%3Cpath d='M205 294l-7 30' stroke-opacity='0.75'/%3E%3Cpath d='M85 23l-8 33' stroke-opacity='0.27'/%3E%3Cpath d='M61 122l-8 33' stroke-opacity='0.33'/%3E%3Cpath d='M29 260l-6 25' stroke-opacity='0.73'/%3E%3Cpath d='M208 113l-7 29' stroke-opacity='0.51'/%3E%3Cpath d='M155 179l-8 32' stroke-opacity='0.56'/%3E%3C/svg%3E");animation:rain 1s linear infinite;opacity:.8}
+.rb{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='340' fill='none' stroke='%23cfe9f5' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M117 112l-5 20' stroke-opacity='0.68'/%3E%3Cpath d='M21 151l-10 41' stroke-opacity='0.29'/%3E%3Cpath d='M136 185l-4 17' stroke-opacity='0.44'/%3E%3Cpath d='M168 136l-9 36' stroke-opacity='0.33'/%3E%3Cpath d='M70 33l-7 30' stroke-opacity='0.71'/%3E%3Cpath d='M144 232l-6 27' stroke-opacity='0.62'/%3E%3Cpath d='M41 87l-8 35' stroke-opacity='0.61'/%3E%3Cpath d='M109 26l-6 23' stroke-opacity='0.35'/%3E%3Cpath d='M79 243l-5 22' stroke-opacity='0.69'/%3E%3Cpath d='M205 16l-6 27' stroke-opacity='0.50'/%3E%3Cpath d='M25 127l-10 41' stroke-opacity='0.31'/%3E%3Cpath d='M145 36l-8 32' stroke-opacity='0.70'/%3E%3Cpath d='M63 2l-4 18' stroke-opacity='0.52'/%3E%3Cpath d='M24 25l-7 30' stroke-opacity='0.71'/%3E%3Cpath d='M108 119l-8 34' stroke-opacity='0.30'/%3E%3Cpath d='M142 52l-8 33' stroke-opacity='0.73'/%3E%3Cpath d='M31 167l-8 33' stroke-opacity='0.32'/%3E%3Cpath d='M76 298l-11 44' stroke-opacity='0.31'/%3E%3Cpath d='M168 285l-5 23' stroke-opacity='0.56'/%3E%3Cpath d='M29 110l-8 35' stroke-opacity='0.55'/%3E%3Cpath d='M183 26l-6 26' stroke-opacity='0.68'/%3E%3Cpath d='M143 135l-7 27' stroke-opacity='0.74'/%3E%3C/svg%3E");background-size:170px 340px;animation-duration:1.7s;opacity:.45}
+@keyframes rain{from{transform:translate3d(82px,0,0)}to{transform:translate3d(0,340px,0)}}
+.rain{height:auto!important;top:-340px;bottom:-60px}
+.flock{position:absolute;pointer-events:none;z-index:1;animation:glide 22s ease-in-out infinite alternate}
+@keyframes glide{from{transform:translate3d(26px,8px,0)}to{transform:translate3d(-34px,-12px,0)}}
+.fly{position:absolute;transform:scaleX(-1)}
+.fly svg{display:block;width:100%;overflow:visible}
+.fly .w{animation:flap 1.5s step-end infinite;animation-delay:var(--d);opacity:0}
+.fly .w0{animation-name:flap0}.fly .w1{animation-name:flap1}.fly .w2{animation-name:flap2}
+@keyframes flap0{0%{opacity:1}25%,100%{opacity:0}}
+@keyframes flap1{0%{opacity:0}25%{opacity:1}50%{opacity:0}75%,100%{opacity:1}}
+@keyframes flap2{0%{opacity:0}50%{opacity:1}75%,100%{opacity:0}}
+.fk-storm{left:22%;right:6%;top:70px;height:210px}
+.fk-recaps{right:5%;top:150px;width:min(38%,560px);height:150px}
+.fk-storm{left:auto;right:2%;top:10px;width:min(26%,360px);height:110px;opacity:.85}
+.fk-recaps{right:4%;top:120px;width:min(36%,520px);height:140px;z-index:0}
+
+.stories{background:linear-gradient(180deg,var(--sea),var(--sea-mid) 45%,var(--sea-deep));padding-top:64px;padding-bottom:96px}
+.recaps{padding-top:190px;background:
+  linear-gradient(0deg,var(--cream) 0%,rgba(246,243,236,0) 26%),
+  radial-gradient(40% 46% at 2% 74%,rgba(168,196,152,.30),transparent 72%),
+  linear-gradient(180deg,#c3d9e1 0%,var(--mist) 34%,var(--cream) 82%)}
+.recaps>.wrap{position:relative;z-index:2}
+.recaps .tile p,.recaps .date,.recaps .recap-row p{color:#3c4b42}
+.guide-top{position:relative}
+.guide-top .guide-lead{display:block}
+.levee{border-top:0;background:linear-gradient(180deg,var(--cream),#e9eeeb)}
+.role{border-top:0;padding-bottom:300px;background:linear-gradient(180deg,#e9eeeb,var(--mist) 60%,#b9d3dd);overflow:hidden}
+.marsh{position:absolute;left:0;right:0;bottom:58px;height:200px;z-index:1;pointer-events:none}
+.reeds{position:absolute;bottom:0;width:min(30%,430px);overflow:visible}
+.reeds.rl{left:1%}.reeds.rr{right:2%}
+.reeds path{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+.reeds .b1{animation-duration:7.4s}.reeds .b2{animation-duration:5.2s;animation-direction:alternate-reverse}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(3deg)}}
+.wader{position:absolute;bottom:-26px}
+.role .edge{z-index:2}
+
+/* partners float on the water */
+.partners{border-top:0;margin-top:-1px;padding-bottom:84px;overflow:hidden;color:var(--cream);background:linear-gradient(180deg,var(--sea),var(--sea-mid))}
+.partners .sub{color:var(--cream)}
+.partner-grid{gap:44px 36px;margin-top:44px}
+.partner{position:relative;border-top:0;padding:0}
+.partner .float,.partner .refl{display:flex;align-items:center;justify-content:center;height:128px;background:#fff;padding:18px 24px}
+.partner .float{position:relative;z-index:2;animation:bob 6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.3s);transition:translate .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.partner .float img,.partner .refl img{height:auto;width:auto;max-width:100%;max-height:92px;object-fit:contain;margin:0;mix-blend-mode:normal}
+.partner .refl{margin-bottom:-78px;transform:scaleY(-1);opacity:.26;filter:blur(3px);-webkit-mask-image:linear-gradient(0deg,#000,transparent 42%);mask-image:linear-gradient(0deg,#000,transparent 42%);transition:opacity .5s}
+@keyframes bob{from{transform:translateY(3px)}to{transform:translateY(-4px)}}
+.partner .rip{position:absolute;left:0;right:0;top:130px;height:0;z-index:1}
+.partner .rip i{position:absolute;left:-6%;right:-6%;top:-12px;height:26px;border:2px solid #b8e6fa;border-radius:50%;opacity:0}
+.partner h3{position:relative;z-index:2;font:400 22px/1.2 'DM Serif Display',Georgia,serif}
+.partner p{color:var(--cream)}
+.partner a{color:var(--cream);font-weight:600;border-color:rgba(246,243,236,.6)}
+.partner:hover .float,.partner:focus-within .float{translate:0 -8px;box-shadow:0 22px 34px -14px rgba(5,22,34,.6)}
+.partner:hover .refl{opacity:.14}
+.partner:hover .rip i,.partner:focus-within .rip i{animation:rip 2s ease-out infinite}
+.partner .rip i+i{animation-delay:.7s!important}
+@keyframes rip{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.12,2);opacity:0}}
+.partners :focus-visible,.capture :focus-visible{outline-color:var(--cream)}
+.capture{border-top:0;margin-top:-1px;padding:46px 24px 56px;background:var(--sea-mid);color:var(--cream)}
+.capture p{color:var(--cream)}
+.capture .button{background:var(--cream);border-color:var(--cream);color:var(--ink)}
+footer{margin-top:-1px;background:linear-gradient(180deg,var(--sea-mid),var(--sea-deep))}
+@media(max-width:1000px){.fk-storm{width:34%}}
+@media(max-width:700px){
+  .edge{height:76px}
+  .band{padding-top:36px}
+  .tides-dates{font-size:clamp(46px,14.5vw,62px)}.tides-dates span{display:block}
+  .tides-note{font-size:19px}
+  .level-list li{padding:12px 12px}
+  .storm-photo{min-height:0;height:270px}
+  .storm-copy{padding-top:44px;padding-bottom:36px}
+  .rainbox{width:100%;opacity:.34}
+  .fk-storm,.fk-recaps{display:none}
+  .stories{padding-top:44px;padding-bottom:56px}
+  .recaps{padding-top:116px}
+  .role{padding-bottom:200px}.marsh{bottom:34px;height:140px}.reeds{width:42%}.wader:nth-of-type(3){display:none}
+  .partner-grid{gap:32px 18px}
+  .partner .float,.partner .refl{height:102px;padding:12px}
+  .partner .float img,.partner .refl img{max-height:74px}
+  .partner .refl{margin-bottom:-62px}.partner .rip{top:104px}
+  .partner h3{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){.edge path,.caustic:before,.caustic:after,.rain,.flock,.reeds path,.partner .float,.partner:hover .rip i,.partner:focus-within .rip i{animation:none}.fly .w{animation:none}.fly .w1{opacity:1}.partner .float{transition:none}.partner:hover .float{translate:none}}
 </style>
 </head>
 <body>
@@ -586,7 +716,7 @@ footer .links a{display:block;margin:8px 0}
       <defs>
         <linearGradient id="heroWaterGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#2A6887" stop-opacity="0.72"/>
-          <stop offset="100%" stop-color="#134766" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#1d5876" stop-opacity="1"/>
         </linearGradient>
         <linearGradient id="heroSheenGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#B8E6FA" stop-opacity="0.22"/>
@@ -651,6 +781,7 @@ footer .links a{display:block;margin:8px 0}
 
 <main>
 <section class="tides" id="king-tides">
+  <div class="caustic" aria-hidden="true"></div>
   <div class="tides-water water-layer" aria-hidden="true">
     <svg viewBox="0 0 1440 28" preserveAspectRatio="none">
       <g class="water-drift">
@@ -692,7 +823,7 @@ footer .links a{display:block;margin:8px 0}
       <div>
         <div class="eyebrow" style="margin-bottom:10px">Upcoming king tides</div>
         <!-- EDIT KING TIDE DATES HERE -->
-        <strong class="tides-dates">Dec 23–25 &amp; Jan 21–22</strong>
+        <strong class="tides-dates"><span>Dec 23–25</span> <span>&amp; Jan 21–22</span></strong>
         <span class="tides-note">A king tide and a strong winter storm together could push water to 9 ft or higher.</span>
       </div>
       <a class="text-link" href="https://acalert.org">Alameda County flood alerts ↗</a>
@@ -730,9 +861,15 @@ footer .links a{display:block;margin:8px 0}
     <a class="button storm-go" href="https://plantifysociety.github.io/ready/">Open the storm safety guide ↗</a>
     <p class="storm-911">In an emergency, call 911. Sign up for county alerts at <a href="https://acalert.org">acalert.org</a>.</p>
   </div>
+  <div class="rainbox" aria-hidden="true"><div class="rainwrap"><div class="rain ra"></div><div class="rain rb"></div></div><svg class="sea" viewBox="0 0 640 16" preserveAspectRatio="none"><path class="cf" d="M-400,8 q52.5,-6 105.0,0 t105.0,0 q52.5,-6 105.0,0 t105.0,0 q52.5,-6 105.0,0 t105.0,0 q52.5,-6 105.0,0 t105.0,0 q52.5,-6 105.0,0 t105.0,0 q52.5,-6 105.0,0 t105.0,0 q52.5,-6 105.0,0 t105.0,0 V17 H-500 Z"/><path class="cl" d="M-400,8 q52.5,-6 105.0,0 t105.0,0 q52.5,-6 105.0,0 t105.0,0 q52.5,-6 105.0,0 t105.0,0 q52.5,-6 105.0,0 t105.0,0 q52.5,-6 105.0,0 t105.0,0 q52.5,-6 105.0,0 t105.0,0 q52.5,-6 105.0,0 t105.0,0"/></svg></div>
+  <div class="flock fk-storm" aria-hidden="true"><span class="fly " style="left:8%;top:40%;width:74px;--d:0.00s"><svg viewBox="0 0 120 80" fill="none" stroke="#cfe9f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 47 C48 41,67 40,82 44 C73 54,52 56,36 47 Z" fill="#E9F3F7"/><path d="M82 44 L95 43 L83 47"/><path d="M36 47 L22 44 M37 49 L25 53" stroke-width="2"/><g class="w w0"><path d="M52 43 C44 25,34 15,22 10 C35 16,48 22,62 41" fill="#E9F3F7"/><path d="M62 42 C68 25,76 16,86 13 C78 22,72 31,68 42" stroke="#1A3A22"/></g><g class="w w1"><path d="M52 44 C41 36,26 35,14 39 C29 41,44 43,62 44" fill="#E9F3F7"/><path d="M63 42 C72 35,84 34,94 37" stroke="#1A3A22"/></g><g class="w w2"><path d="M54 48 C46 61,38 69,28 74 C40 66,51 60,64 49" fill="#E9F3F7"/><path d="M64 48 C70 58,78 64,86 67" stroke="#1A3A22"/></g></svg></span><span class="fly " style="left:30%;top:10%;width:92px;--d:-0.37s"><svg viewBox="0 0 120 80" fill="none" stroke="#cfe9f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 47 C48 41,67 40,82 44 C73 54,52 56,36 47 Z" fill="#E9F3F7"/><path d="M82 44 L95 43 L83 47"/><path d="M36 47 L22 44 M37 49 L25 53" stroke-width="2"/><g class="w w0"><path d="M52 43 C44 25,34 15,22 10 C35 16,48 22,62 41" fill="#E9F3F7"/><path d="M62 42 C68 25,76 16,86 13 C78 22,72 31,68 42" stroke="#1A3A22"/></g><g class="w w1"><path d="M52 44 C41 36,26 35,14 39 C29 41,44 43,62 44" fill="#E9F3F7"/><path d="M63 42 C72 35,84 34,94 37" stroke="#1A3A22"/></g><g class="w w2"><path d="M54 48 C46 61,38 69,28 74 C40 66,51 60,64 49" fill="#E9F3F7"/><path d="M64 48 C70 58,78 64,86 67" stroke="#1A3A22"/></g></svg></span><span class="fly " style="left:52%;top:46%;width:60px;--d:-0.74s"><svg viewBox="0 0 120 80" fill="none" stroke="#cfe9f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 47 C48 41,67 40,82 44 C73 54,52 56,36 47 Z" fill="#E9F3F7"/><path d="M82 44 L95 43 L83 47"/><path d="M36 47 L22 44 M37 49 L25 53" stroke-width="2"/><g class="w w0"><path d="M52 43 C44 25,34 15,22 10 C35 16,48 22,62 41" fill="#E9F3F7"/><path d="M62 42 C68 25,76 16,86 13 C78 22,72 31,68 42" stroke="#1A3A22"/></g><g class="w w1"><path d="M52 44 C41 36,26 35,14 39 C29 41,44 43,62 44" fill="#E9F3F7"/><path d="M63 42 C72 35,84 34,94 37" stroke="#1A3A22"/></g><g class="w w2"><path d="M54 48 C46 61,38 69,28 74 C40 66,51 60,64 49" fill="#E9F3F7"/><path d="M64 48 C70 58,78 64,86 67" stroke="#1A3A22"/></g></svg></span><span class="fly " style="left:70%;top:20%;width:78px;--d:-1.11s"><svg viewBox="0 0 120 80" fill="none" stroke="#cfe9f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 47 C48 41,67 40,82 44 C73 54,52 56,36 47 Z" fill="#E9F3F7"/><path d="M82 44 L95 43 L83 47"/><path d="M36 47 L22 44 M37 49 L25 53" stroke-width="2"/><g class="w w0"><path d="M52 43 C44 25,34 15,22 10 C35 16,48 22,62 41" fill="#E9F3F7"/><path d="M62 42 C68 25,76 16,86 13 C78 22,72 31,68 42" stroke="#1A3A22"/></g><g class="w w1"><path d="M52 44 C41 36,26 35,14 39 C29 41,44 43,62 44" fill="#E9F3F7"/><path d="M63 42 C72 35,84 34,94 37" stroke="#1A3A22"/></g><g class="w w2"><path d="M54 48 C46 61,38 69,28 74 C40 66,51 60,64 49" fill="#E9F3F7"/><path d="M64 48 C70 58,78 64,86 67" stroke="#1A3A22"/></g></svg></span><span class="fly " style="left:88%;top:50%;width:52px;--d:-1.48s"><svg viewBox="0 0 120 80" fill="none" stroke="#cfe9f5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 47 C48 41,67 40,82 44 C73 54,52 56,36 47 Z" fill="#E9F3F7"/><path d="M82 44 L95 43 L83 47"/><path d="M36 47 L22 44 M37 49 L25 53" stroke-width="2"/><g class="w w0"><path d="M52 43 C44 25,34 15,22 10 C35 16,48 22,62 41" fill="#E9F3F7"/><path d="M62 42 C68 25,76 16,86 13 C78 22,72 31,68 42" stroke="#1A3A22"/></g><g class="w w1"><path d="M52 44 C41 36,26 35,14 39 C29 41,44 43,62 44" fill="#E9F3F7"/><path d="M63 42 C72 35,84 34,94 37" stroke="#1A3A22"/></g><g class="w w2"><path d="M54 48 C46 61,38 69,28 74 C40 66,51 60,64 49" fill="#E9F3F7"/><path d="M64 48 C70 58,78 64,86 67" stroke="#1A3A22"/></g></svg></span></div>
+  <div class="edge low" aria-hidden="true"><svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+    <path class="e1" d="M-480,38 c188,-26 349,-26 538,0 c113,26 210,26 322,0 c188,-26 349,-26 538,0 c113,26 210,26 322,0 c188,-26 349,-26 538,0 c113,26 210,26 322,0 V140 H-480 Z"/><path class="e2" d="M-620,64 c144,-22 268,-22 412,0 c87,22 161,22 248,0 c144,-22 268,-22 412,0 c87,22 161,22 248,0 c144,-22 268,-22 412,0 c87,22 161,22 248,0 c144,-22 268,-22 412,0 c87,22 161,22 248,0 V140 H-480 Z"/><path class="e3" d="M-540,92 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0 V140 H-480 Z"/><path class="ef" d="M-540,92 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0"/>
+  </svg></div>
 </section>
 
 <section class="section stories">
+  <div class="caustic" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">Watch &amp; learn · Shoreline series</div>
     <h2>Short Stories from the Hayward Shoreline</h2>
@@ -761,6 +898,10 @@ footer .links a{display:block;margin:8px 0}
 </section>
 
 <section class="section recaps" id="past">
+  <div class="edge out" aria-hidden="true"><svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+    <path class="e1" d="M-480,38 c188,-26 349,-26 538,0 c113,26 210,26 322,0 c188,-26 349,-26 538,0 c113,26 210,26 322,0 c188,-26 349,-26 538,0 c113,26 210,26 322,0 V140 H-480 Z"/><path class="e2" d="M-620,64 c144,-22 268,-22 412,0 c87,22 161,22 248,0 c144,-22 268,-22 412,0 c87,22 161,22 248,0 c144,-22 268,-22 412,0 c87,22 161,22 248,0 c144,-22 268,-22 412,0 c87,22 161,22 248,0 V140 H-480 Z"/><path class="e3" d="M-540,92 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0 V140 H-480 Z"/><path class="ef" d="M-540,92 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0"/>
+  </svg></div>
+  <div class="flock fk-recaps" aria-hidden="true"><span class="fly " style="left:8%;top:40%;width:74px;--d:0.00s"><svg viewBox="0 0 120 80" fill="none" stroke="#1E5C7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 47 C48 41,67 40,82 44 C73 54,52 56,36 47 Z" fill="#E9F3F7"/><path d="M82 44 L95 43 L83 47"/><path d="M36 47 L22 44 M37 49 L25 53" stroke-width="2"/><g class="w w0"><path d="M52 43 C44 25,34 15,22 10 C35 16,48 22,62 41" fill="#E9F3F7"/><path d="M62 42 C68 25,76 16,86 13 C78 22,72 31,68 42" stroke="#1A3A22"/></g><g class="w w1"><path d="M52 44 C41 36,26 35,14 39 C29 41,44 43,62 44" fill="#E9F3F7"/><path d="M63 42 C72 35,84 34,94 37" stroke="#1A3A22"/></g><g class="w w2"><path d="M54 48 C46 61,38 69,28 74 C40 66,51 60,64 49" fill="#E9F3F7"/><path d="M64 48 C70 58,78 64,86 67" stroke="#1A3A22"/></g></svg></span><span class="fly " style="left:30%;top:10%;width:92px;--d:-0.37s"><svg viewBox="0 0 120 80" fill="none" stroke="#1E5C7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 47 C48 41,67 40,82 44 C73 54,52 56,36 47 Z" fill="#E9F3F7"/><path d="M82 44 L95 43 L83 47"/><path d="M36 47 L22 44 M37 49 L25 53" stroke-width="2"/><g class="w w0"><path d="M52 43 C44 25,34 15,22 10 C35 16,48 22,62 41" fill="#E9F3F7"/><path d="M62 42 C68 25,76 16,86 13 C78 22,72 31,68 42" stroke="#1A3A22"/></g><g class="w w1"><path d="M52 44 C41 36,26 35,14 39 C29 41,44 43,62 44" fill="#E9F3F7"/><path d="M63 42 C72 35,84 34,94 37" stroke="#1A3A22"/></g><g class="w w2"><path d="M54 48 C46 61,38 69,28 74 C40 66,51 60,64 49" fill="#E9F3F7"/><path d="M64 48 C70 58,78 64,86 67" stroke="#1A3A22"/></g></svg></span><span class="fly " style="left:52%;top:46%;width:60px;--d:-0.74s"><svg viewBox="0 0 120 80" fill="none" stroke="#1E5C7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 47 C48 41,67 40,82 44 C73 54,52 56,36 47 Z" fill="#E9F3F7"/><path d="M82 44 L95 43 L83 47"/><path d="M36 47 L22 44 M37 49 L25 53" stroke-width="2"/><g class="w w0"><path d="M52 43 C44 25,34 15,22 10 C35 16,48 22,62 41" fill="#E9F3F7"/><path d="M62 42 C68 25,76 16,86 13 C78 22,72 31,68 42" stroke="#1A3A22"/></g><g class="w w1"><path d="M52 44 C41 36,26 35,14 39 C29 41,44 43,62 44" fill="#E9F3F7"/><path d="M63 42 C72 35,84 34,94 37" stroke="#1A3A22"/></g><g class="w w2"><path d="M54 48 C46 61,38 69,28 74 C40 66,51 60,64 49" fill="#E9F3F7"/><path d="M64 48 C70 58,78 64,86 67" stroke="#1A3A22"/></g></svg></span><span class="fly " style="left:70%;top:20%;width:78px;--d:-1.11s"><svg viewBox="0 0 120 80" fill="none" stroke="#1E5C7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 47 C48 41,67 40,82 44 C73 54,52 56,36 47 Z" fill="#E9F3F7"/><path d="M82 44 L95 43 L83 47"/><path d="M36 47 L22 44 M37 49 L25 53" stroke-width="2"/><g class="w w0"><path d="M52 43 C44 25,34 15,22 10 C35 16,48 22,62 41" fill="#E9F3F7"/><path d="M62 42 C68 25,76 16,86 13 C78 22,72 31,68 42" stroke="#1A3A22"/></g><g class="w w1"><path d="M52 44 C41 36,26 35,14 39 C29 41,44 43,62 44" fill="#E9F3F7"/><path d="M63 42 C72 35,84 34,94 37" stroke="#1A3A22"/></g><g class="w w2"><path d="M54 48 C46 61,38 69,28 74 C40 66,51 60,64 49" fill="#E9F3F7"/><path d="M64 48 C70 58,78 64,86 67" stroke="#1A3A22"/></g></svg></span><span class="fly " style="left:88%;top:50%;width:52px;--d:-1.48s"><svg viewBox="0 0 120 80" fill="none" stroke="#1E5C7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M36 47 C48 41,67 40,82 44 C73 54,52 56,36 47 Z" fill="#E9F3F7"/><path d="M82 44 L95 43 L83 47"/><path d="M36 47 L22 44 M37 49 L25 53" stroke-width="2"/><g class="w w0"><path d="M52 43 C44 25,34 15,22 10 C35 16,48 22,62 41" fill="#E9F3F7"/><path d="M62 42 C68 25,76 16,86 13 C78 22,72 31,68 42" stroke="#1A3A22"/></g><g class="w w1"><path d="M52 44 C41 36,26 35,14 39 C29 41,44 43,62 44" fill="#E9F3F7"/><path d="M63 42 C72 35,84 34,94 37" stroke="#1A3A22"/></g><g class="w w2"><path d="M54 48 C46 61,38 69,28 74 C40 66,51 60,64 49" fill="#E9F3F7"/><path d="M64 48 C70 58,78 64,86 67" stroke="#1A3A22"/></g></svg></span></div>
   <div class="recaps-fill" aria-hidden="true"><img alt=""><img alt=""></div>
   <div class="wrap">
     <div class="eyebrow">Community recaps</div>
@@ -794,7 +935,9 @@ footer .links a{display:block;margin:8px 0}
 </section>
 
 <section class="guide" id="guide">
-  <img class="guide-lead" src="assets/field-guide-in-hand.jpg" width="1600" height="1067" loading="lazy" alt="A walk leader holding the shoreline field guide in front of the marsh">
+  <div class="guide-top"><img class="guide-lead" src="assets/field-guide-in-hand.jpg" width="1600" height="1067" loading="lazy" alt="A walk leader holding the shoreline field guide in front of the marsh"><div class="edge low sand" aria-hidden="true"><svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+    <path class="e1" d="M-480,38 c188,-26 349,-26 538,0 c113,26 210,26 322,0 c188,-26 349,-26 538,0 c113,26 210,26 322,0 c188,-26 349,-26 538,0 c113,26 210,26 322,0 V140 H-480 Z"/><path class="e2" d="M-620,64 c144,-22 268,-22 412,0 c87,22 161,22 248,0 c144,-22 268,-22 412,0 c87,22 161,22 248,0 c144,-22 268,-22 412,0 c87,22 161,22 248,0 c144,-22 268,-22 412,0 c87,22 161,22 248,0 V140 H-480 Z"/><path class="e3" d="M-540,92 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0 V140 H-480 Z"/><path class="ef" d="M-540,92 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0"/>
+  </svg></div></div>
   <div class="wrap guide-grid">
     <div>
       <div class="eyebrow">Free printable resource</div>
@@ -847,22 +990,27 @@ footer .links a{display:block;margin:8px 0}
       </div>
     </div>
   </div>
+  <div class="marsh" aria-hidden="true"><svg class="reeds rl" viewBox="0 0 420 180" fill="none" stroke-linecap="round" aria-hidden="true"><path class="b0" d="M139 180 Q141 140 152 107" stroke="#243d2b" stroke-width="3.3"/><path class="b0" d="M150 117 L152 98" stroke="#b98a4e" stroke-width="5"/><path class="b1" d="M46 180 Q52 123 75 76" stroke="#3d5a3f" stroke-width="2.1"/><path class="b2" d="M183 180 Q179 143 163 113" stroke="#5d7a55" stroke-width="2.1"/><path class="b0" d="M236 180 Q239 98 248 31" stroke="#243d2b" stroke-width="2.9"/><path class="b1" d="M168 180 Q164 91 145 19" stroke="#3d5a3f" stroke-width="2.5"/><path class="b1" d="M148 41 L145 10" stroke="#b98a4e" stroke-width="5"/><path class="b2" d="M66 180 Q65 145 59 116" stroke="#3d5a3f" stroke-width="2.2"/><path class="b0" d="M239 180 Q235 139 219 106" stroke="#243d2b" stroke-width="2.9"/><path class="b1" d="M258 180 Q259 124 264 78" stroke="#1b2f21" stroke-width="2.7"/><path class="b2" d="M381 180 Q379 138 370 104" stroke="#3d5a3f" stroke-width="3.1"/><path class="b2" d="M372 114 L370 95" stroke="#b98a4e" stroke-width="5"/><path class="b0" d="M107 180 Q108 119 112 69" stroke="#1b2f21" stroke-width="3.2"/><path class="b1" d="M124 180 Q121 95 105 26" stroke="#5d7a55" stroke-width="2.3"/><path class="b2" d="M146 180 Q146 96 145 27" stroke="#243d2b" stroke-width="3.2"/><path class="b0" d="M240 180 Q238 102 232 38" stroke="#1b2f21" stroke-width="3.0"/><path class="b0" d="M233 58 L232 29" stroke="#b98a4e" stroke-width="5"/><path class="b1" d="M242 180 Q247 125 267 80" stroke="#1b2f21" stroke-width="2.8"/><path class="b2" d="M276 180 Q280 147 292 121" stroke="#5d7a55" stroke-width="2.5"/><path class="b0" d="M164 180 Q159 109 139 52" stroke="#5d7a55" stroke-width="2.6"/><path class="b1" d="M255 180 Q252 124 242 78" stroke="#1b2f21" stroke-width="2.2"/><path class="b1" d="M244 92 L242 69" stroke="#b98a4e" stroke-width="5"/><path class="b2" d="M108 180 Q113 128 134 86" stroke="#243d2b" stroke-width="2.3"/><path class="b0" d="M170 180 Q167 131 152 91" stroke="#5d7a55" stroke-width="3.4"/><path class="b1" d="M120 180 Q120 126 116 83" stroke="#5d7a55" stroke-width="3.5"/><path class="b2" d="M69 180 Q67 142 57 111" stroke="#3d5a3f" stroke-width="2.0"/><path class="b2" d="M59 120 L57 102" stroke="#b98a4e" stroke-width="5"/><path class="b0" d="M344 180 Q342 144 335 115" stroke="#3d5a3f" stroke-width="2.7"/><path class="b1" d="M157 180 Q163 116 188 63" stroke="#243d2b" stroke-width="2.7"/><path class="b2" d="M360 180 Q363 109 375 51" stroke="#5d7a55" stroke-width="2.6"/><path class="b0" d="M167 180 Q167 120 165 71" stroke="#3d5a3f" stroke-width="2.1"/><path class="b0" d="M166 86 L165 62" stroke="#b98a4e" stroke-width="5"/><path class="b1" d="M92 180 Q91 141 87 110" stroke="#243d2b" stroke-width="2.2"/></svg><svg class="wader" style="left:37%;width:92px;transform:scaleX(1)" viewBox="0 0 132 170"><g><g fill="none" stroke="#1E5C7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 46 C34 30,60 28,76 41 C68 58,42 62,20 46 Z" fill="#F7F3EC"/><path d="M20 46 L8 50 M30 45 C42 38,56 40,64 48 C52 53,40 52,30 45" stroke="#1b2f21"/><path d="M74 40 C84 36,88 26,88 18 C88 10,98 9,100 16 C101 21,97 24,93 25"/><path d="M100 16 C110 17,118 16,126 11" stroke-width="2"/><circle cx="96" cy="15" r="1.5" fill="#1b2f21" stroke="none"/><path d="M48 57 L46 80 L50 106 M57 55 L58 79 L56 106" stroke-width="2"/></g></g><g transform="translate(0 212) scale(1 -1)" opacity=".22"><g fill="none" stroke="#1E5C7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 46 C34 30,60 28,76 41 C68 58,42 62,20 46 Z" fill="#F7F3EC"/><path d="M20 46 L8 50 M30 45 C42 38,56 40,64 48 C52 53,40 52,30 45" stroke="#1b2f21"/><path d="M74 40 C84 36,88 26,88 18 C88 10,98 9,100 16 C101 21,97 24,93 25"/><path d="M100 16 C110 17,118 16,126 11" stroke-width="2"/><circle cx="96" cy="15" r="1.5" fill="#1b2f21" stroke="none"/><path d="M48 57 L46 80 L50 106 M57 55 L58 79 L56 106" stroke-width="2"/></g></g><g fill="none" stroke="#F7F3EC" stroke-width="1.8" opacity=".9"><ellipse cx="52" cy="106" rx="22" ry="3.4"/><ellipse cx="52" cy="106" rx="38" ry="6" opacity=".5"/></g></svg><svg class="wader" style="left:47%;width:78px;transform:scaleX(-1)" viewBox="0 0 132 170"><g><g fill="none" stroke="#1E5C7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 46 C34 30,60 28,76 41 C68 58,42 62,20 46 Z" fill="#F7F3EC"/><path d="M20 46 L8 50 M30 45 C42 38,56 40,64 48 C52 53,40 52,30 45" stroke="#1b2f21"/><path d="M74 44 C86 46,92 56,94 66 C95 73,103 73,104 67"/><path d="M102 71 C106 80,113 87,122 89" stroke-width="2"/><circle cx="99" cy="68" r="1.5" fill="#1b2f21" stroke="none"/><path d="M48 57 L46 80 L50 106 M57 55 L58 79 L56 106" stroke-width="2"/></g></g><g transform="translate(0 212) scale(1 -1)" opacity=".22"><g fill="none" stroke="#1E5C7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 46 C34 30,60 28,76 41 C68 58,42 62,20 46 Z" fill="#F7F3EC"/><path d="M20 46 L8 50 M30 45 C42 38,56 40,64 48 C52 53,40 52,30 45" stroke="#1b2f21"/><path d="M74 44 C86 46,92 56,94 66 C95 73,103 73,104 67"/><path d="M102 71 C106 80,113 87,122 89" stroke-width="2"/><circle cx="99" cy="68" r="1.5" fill="#1b2f21" stroke="none"/><path d="M48 57 L46 80 L50 106 M57 55 L58 79 L56 106" stroke-width="2"/></g></g><g fill="none" stroke="#F7F3EC" stroke-width="1.8" opacity=".9"><ellipse cx="52" cy="106" rx="22" ry="3.4"/><ellipse cx="52" cy="106" rx="38" ry="6" opacity=".5"/></g></svg><svg class="wader" style="left:57%;width:70px;transform:scaleX(1)" viewBox="0 0 132 170"><g><g fill="none" stroke="#1E5C7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 46 C34 30,60 28,76 41 C68 58,42 62,20 46 Z" fill="#F7F3EC"/><path d="M20 46 L8 50 M30 45 C42 38,56 40,64 48 C52 53,40 52,30 45" stroke="#1b2f21"/><path d="M74 40 C84 36,88 26,88 18 C88 10,98 9,100 16 C101 21,97 24,93 25"/><path d="M100 16 C110 17,118 16,126 11" stroke-width="2"/><circle cx="96" cy="15" r="1.5" fill="#1b2f21" stroke="none"/><path d="M48 57 L46 80 L50 106 M57 55 L58 79 L56 106" stroke-width="2"/></g></g><g transform="translate(0 212) scale(1 -1)" opacity=".22"><g fill="none" stroke="#1E5C7A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 46 C34 30,60 28,76 41 C68 58,42 62,20 46 Z" fill="#F7F3EC"/><path d="M20 46 L8 50 M30 45 C42 38,56 40,64 48 C52 53,40 52,30 45" stroke="#1b2f21"/><path d="M74 40 C84 36,88 26,88 18 C88 10,98 9,100 16 C101 21,97 24,93 25"/><path d="M100 16 C110 17,118 16,126 11" stroke-width="2"/><circle cx="96" cy="15" r="1.5" fill="#1b2f21" stroke="none"/><path d="M48 57 L46 80 L50 106 M57 55 L58 79 L56 106" stroke-width="2"/></g></g><g fill="none" stroke="#F7F3EC" stroke-width="1.8" opacity=".9"><ellipse cx="52" cy="106" rx="22" ry="3.4"/><ellipse cx="52" cy="106" rx="38" ry="6" opacity=".5"/></g></svg><svg class="reeds rr" viewBox="0 0 420 180" fill="none" stroke-linecap="round" aria-hidden="true"><path class="b0" d="M237 180 Q243 120 268 71" stroke="#243d2b" stroke-width="2.1"/><path class="b0" d="M264 86 L268 62" stroke="#b98a4e" stroke-width="5"/><path class="b1" d="M92 180 Q94 130 104 89" stroke="#1b2f21" stroke-width="3.0"/><path class="b2" d="M200 180 Q200 141 203 110" stroke="#5d7a55" stroke-width="2.8"/><path class="b0" d="M134 180 Q138 141 153 108" stroke="#1b2f21" stroke-width="2.8"/><path class="b1" d="M288 180 Q285 125 274 79" stroke="#1b2f21" stroke-width="2.2"/><path class="b1" d="M276 93 L274 70" stroke="#b98a4e" stroke-width="5"/><path class="b2" d="M227 180 Q229 147 233 121" stroke="#243d2b" stroke-width="3.1"/><path class="b0" d="M113 180 Q110 129 98 88" stroke="#3d5a3f" stroke-width="2.9"/><path class="b1" d="M323 180 Q320 136 310 100" stroke="#3d5a3f" stroke-width="3.3"/><path class="b2" d="M339 180 Q336 117 326 66" stroke="#5d7a55" stroke-width="2.6"/><path class="b2" d="M328 82 L326 57" stroke="#b98a4e" stroke-width="5"/><path class="b0" d="M20 180 Q18 151 10 128" stroke="#1b2f21" stroke-width="2.3"/><path class="b1" d="M252 180 Q257 131 275 92" stroke="#1b2f21" stroke-width="3.5"/><path class="b2" d="M155 180 Q153 135 143 99" stroke="#3d5a3f" stroke-width="2.5"/><path class="b0" d="M203 180 Q205 93 214 21" stroke="#243d2b" stroke-width="2.8"/><path class="b0" d="M212 43 L214 12" stroke="#b98a4e" stroke-width="5"/><path class="b1" d="M272 180 Q268 109 251 51" stroke="#243d2b" stroke-width="3.5"/><path class="b2" d="M324 180 Q325 116 327 63" stroke="#3d5a3f" stroke-width="2.7"/><path class="b0" d="M265 180 Q271 146 296 117" stroke="#5d7a55" stroke-width="2.7"/><path class="b1" d="M308 180 Q305 147 292 121" stroke="#3d5a3f" stroke-width="2.0"/><path class="b1" d="M294 129 L292 112" stroke="#b98a4e" stroke-width="5"/><path class="b2" d="M247 180 Q249 125 260 79" stroke="#5d7a55" stroke-width="3.1"/><path class="b0" d="M150 180 Q146 117 131 66" stroke="#243d2b" stroke-width="3.3"/><path class="b1" d="M301 180 Q305 146 320 119" stroke="#3d5a3f" stroke-width="2.7"/><path class="b2" d="M360 180 Q358 115 347 62" stroke="#1b2f21" stroke-width="2.3"/><path class="b2" d="M349 79 L347 53" stroke="#b98a4e" stroke-width="5"/><path class="b0" d="M210 180 Q209 106 204 45" stroke="#5d7a55" stroke-width="3.3"/></svg></div>
+  <div class="edge low" aria-hidden="true"><svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+    <path class="e1" d="M-480,38 c188,-26 349,-26 538,0 c113,26 210,26 322,0 c188,-26 349,-26 538,0 c113,26 210,26 322,0 c188,-26 349,-26 538,0 c113,26 210,26 322,0 V140 H-480 Z"/><path class="e2" d="M-620,64 c144,-22 268,-22 412,0 c87,22 161,22 248,0 c144,-22 268,-22 412,0 c87,22 161,22 248,0 c144,-22 268,-22 412,0 c87,22 161,22 248,0 c144,-22 268,-22 412,0 c87,22 161,22 248,0 V140 H-480 Z"/><path class="e3" d="M-540,92 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0 V140 H-480 Z"/><path class="ef" d="M-540,92 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0 c136,18 254,18 390,0 c227,-18 422,-18 650,0"/>
+  </svg></div>
 </section>
 
 <section class="section partners" id="partners">
+  <div class="caustic" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">Collaborative partners</div>
     <h2>Explore Our 8 Shoreline Partners</h2>
     <p class="sub">The Hayward Eden Area Resilience Collaborative connects regional agencies and community organizations.</p>
     <div class="partner-grid">
-      <article class="partner"><img src="assets/partner-sfep.png" alt="" loading="lazy"><h3>SF Estuary Partnership</h3><p>Collaborative Lead</p><a href="https://sfestuary.org">sfestuary.org ↗</a></article>
-      <article class="partner"><img src="assets/partner-ebrpd.png" alt="" loading="lazy"><h3>East Bay Regional Parks</h3><p>HASPA Master Plan</p><a href="https://ebparks.org">ebparks.org ↗</a></article>
-      <article class="partner"><img src="assets/partner-ebda.png" alt="" loading="lazy"><h3>East Bay Dischargers Authority</h3><p>First Mile Levee</p><a href="https://ebda.org">ebda.org ↗</a></article>
-      <article class="partner"><img src="assets/partner-hard.png" alt="" loading="lazy"><h3>Hayward Area Rec &amp; Park</h3><p>Shoreline Trails &amp; Parks</p><a href="https://haywardrec.org">haywardrec.org ↗</a></article>
-      <article class="partner"><img src="assets/partner-greenbelt-alliance.png" alt="" loading="lazy"><h3>Greenbelt Alliance</h3><p>Climate Resilience</p><a href="https://greenbelt.org">greenbelt.org ↗</a></article>
-      <article class="partner"><img src="assets/partner-city-of-hayward.jpg" alt="" loading="lazy"><h3>City of Hayward</h3><p>HASPA Governance</p><a href="https://hayward-ca.gov">hayward-ca.gov ↗</a></article>
-      <article class="partner"><img src="assets/partner-teach-earth-action.png" alt="" loading="lazy"><h3>Teach Earth Action</h3><p>Youth &amp; Education</p><a href="https://teachearthaction.org">teachearthaction.org ↗</a></article>
-      <article class="partner"><img src="assets/partner-acmad.png" alt="" loading="lazy"><h3>Alameda County Mosquito</h3><p>Marsh Ecology &amp; Health</p><a href="https://mosquitoes.org">mosquitoes.org ↗</a></article>
+      <article class="partner" style="--i:0"><div class="float"><img src="assets/partner-sfep.png" alt="" loading="lazy"></div><div class="rip" aria-hidden="true"><i></i><i></i></div><div class="refl" aria-hidden="true"><img src="assets/partner-sfep.png" alt="" loading="lazy"></div><h3>SF Estuary Partnership</h3><p>Collaborative Lead</p><a href="https://sfestuary.org">sfestuary.org ↗</a></article>
+      <article class="partner" style="--i:1"><div class="float"><img src="assets/partner-ebrpd.png" alt="" loading="lazy"></div><div class="rip" aria-hidden="true"><i></i><i></i></div><div class="refl" aria-hidden="true"><img src="assets/partner-ebrpd.png" alt="" loading="lazy"></div><h3>East Bay Regional Parks</h3><p>HASPA Master Plan</p><a href="https://ebparks.org">ebparks.org ↗</a></article>
+      <article class="partner" style="--i:2"><div class="float"><img src="assets/partner-ebda.png" alt="" loading="lazy"></div><div class="rip" aria-hidden="true"><i></i><i></i></div><div class="refl" aria-hidden="true"><img src="assets/partner-ebda.png" alt="" loading="lazy"></div><h3>East Bay Dischargers Authority</h3><p>First Mile Levee</p><a href="https://ebda.org">ebda.org ↗</a></article>
+      <article class="partner" style="--i:3"><div class="float"><img src="assets/partner-hard.png" alt="" loading="lazy"></div><div class="rip" aria-hidden="true"><i></i><i></i></div><div class="refl" aria-hidden="true"><img src="assets/partner-hard.png" alt="" loading="lazy"></div><h3>Hayward Area Rec &amp; Park</h3><p>Shoreline Trails &amp; Parks</p><a href="https://haywardrec.org">haywardrec.org ↗</a></article>
+      <article class="partner" style="--i:4"><div class="float"><img src="assets/partner-greenbelt-alliance.png" alt="" loading="lazy"></div><div class="rip" aria-hidden="true"><i></i><i></i></div><div class="refl" aria-hidden="true"><img src="assets/partner-greenbelt-alliance.png" alt="" loading="lazy"></div><h3>Greenbelt Alliance</h3><p>Climate Resilience</p><a href="https://greenbelt.org">greenbelt.org ↗</a></article>
+      <article class="partner" style="--i:5"><div class="float"><img src="assets/partner-city-of-hayward.jpg" alt="" loading="lazy"></div><div class="rip" aria-hidden="true"><i></i><i></i></div><div class="refl" aria-hidden="true"><img src="assets/partner-city-of-hayward.jpg" alt="" loading="lazy"></div><h3>City of Hayward</h3><p>HASPA Governance</p><a href="https://hayward-ca.gov">hayward-ca.gov ↗</a></article>
+      <article class="partner" style="--i:6"><div class="float"><img src="assets/partner-teach-earth-action.png" alt="" loading="lazy"></div><div class="rip" aria-hidden="true"><i></i><i></i></div><div class="refl" aria-hidden="true"><img src="assets/partner-teach-earth-action.png" alt="" loading="lazy"></div><h3>Teach Earth Action</h3><p>Youth &amp; Education</p><a href="https://teachearthaction.org">teachearthaction.org ↗</a></article>
+      <article class="partner" style="--i:7"><div class="float"><img src="assets/partner-acmad.png" alt="" loading="lazy"></div><div class="rip" aria-hidden="true"><i></i><i></i></div><div class="refl" aria-hidden="true"><img src="assets/partner-acmad.png" alt="" loading="lazy"></div><h3>Alameda County Mosquito</h3><p>Marsh Ecology &amp; Health</p><a href="https://mosquitoes.org">mosquitoes.org ↗</a></article>
     </div>
   </div>
 </section>
@@ -972,6 +1120,14 @@ footer .links a{display:block;margin:8px 0}
     t.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')show(t)});
     t.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hide()});
   });
+})();
+</script>
+<script>
+// Water, rain and birds only move while they are on screen.
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  var o=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('idle',!e.isIntersecting)})});
+  document.querySelectorAll('.tides,.storm,.stories,.recaps,.guide,.role,.partners').forEach(function(e){o.observe(e)});
 })();
 </script>
 </body>
