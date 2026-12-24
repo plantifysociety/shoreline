@@ -635,6 +635,28 @@ footer{margin-top:-1px;background:linear-gradient(180deg,var(--sea-mid),var(--se
   .partner h3{font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){.edge path,.caustic:before,.caustic:after,.rain,.flock,.reeds path,.partner .float,.partner:hover .rip i,.partner:focus-within .rip i{animation:none}.fly .w{animation:none}.fly .w1{opacity:1}.partner .float{transition:none}.partner:hover .float{translate:none}}
+/* ---- Warmth back, rain and motion quieter ---- */
+.warm{position:absolute;pointer-events:none;z-index:0;filter:blur(30px);animation:warmDrift 30s ease-in-out infinite alternate}
+.warm-a{right:-14%;top:12%;width:76%;height:88%;background:radial-gradient(50% 50% at 50% 50%,rgba(228,108,66,.46),rgba(221,106,72,.30) 42%,rgba(221,106,72,0) 74%)}
+.warm-b{left:34%;top:30%;width:76%;height:74%;background:radial-gradient(50% 50% at 50% 50%,rgba(232,120,74,.42),rgba(221,106,72,.24) 44%,rgba(221,106,72,0) 74%)}
+@keyframes warmDrift{from{transform:translate3d(-3%,2%,0)}to{transform:translate3d(4%,-3%,0) scale(1.08)}}
+.stories{overflow:hidden}
+.level-list li:nth-child(1){background:#47697a}
+.level-list li:nth-child(2){background:#a94f36}
+.level-list li:nth-child(3){background:#8c4438}
+.level-list li:nth-child(4){background:#1f6488}
+.level-list li:nth-child(5){background:#0f3b57}
+.recaps{background:
+  linear-gradient(0deg,var(--cream) 0%,rgba(246,243,236,0) 26%),
+  radial-gradient(40% 46% at 2% 74%,rgba(168,196,152,.32),transparent 72%),
+  radial-gradient(44% 46% at 70% 78%,rgba(242,164,92,.30),transparent 72%),
+  linear-gradient(180deg,#c3d9e1 0%,var(--mist) 34%,var(--cream) 82%)}
+.guide{background:radial-gradient(36% 50% at 0% 80%,rgba(242,164,92,.20),transparent 74%),var(--cream)}
+.rainbox{width:40%;opacity:.22;-webkit-mask-image:linear-gradient(90deg,transparent,#000 80%);mask-image:linear-gradient(90deg,transparent,#000 80%)}
+.rain.rb{display:none}
+.caustic{opacity:.11}
+@media(max-width:700px){.rainbox{width:100%;opacity:.16}.warm-a{opacity:.75}}
+@media(prefers-reduced-motion:reduce){.warm{animation:none}}
 </style>
 </head>
 <body>
@@ -782,6 +804,7 @@ footer{margin-top:-1px;background:linear-gradient(180deg,var(--sea-mid),var(--se
 <main>
 <section class="tides" id="king-tides">
   <div class="caustic" aria-hidden="true"></div>
+  <div class="warm warm-a" aria-hidden="true"></div>
   <div class="tides-water water-layer" aria-hidden="true">
     <svg viewBox="0 0 1440 28" preserveAspectRatio="none">
       <g class="water-drift">
@@ -870,6 +893,7 @@ footer{margin-top:-1px;background:linear-gradient(180deg,var(--sea-mid),var(--se
 
 <section class="section stories">
   <div class="caustic" aria-hidden="true"></div>
+  <div class="warm warm-b" aria-hidden="true"></div>
   <div class="wrap">
     <div class="eyebrow">Watch &amp; learn · Shoreline series</div>
     <h2>Short Stories from the Hayward Shoreline</h2>
