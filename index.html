@@ -1,0 +1,978 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hayward Shoreline | Plantify</title>
+<meta name="description" content="A joint effort to safeguard the shorelines of Hayward, San Leandro, and San Lorenzo, a landscape of tidal marshes, trails, and wildlife that shields nearby neighborhoods and infrastructure from up to three feet of projected sea level rise.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --forest:#243d2b;
+  --forest-deep:#1b2f21;
+  --ink:#19291f;
+  --muted:#4b5a50;
+  --cream:#f6f3ec;
+  --leaf:#a8c498;
+  --hairline:rgba(36,61,43,.20);
+  --hairline-light:rgba(246,243,236,.22);
+}
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{
+  color:var(--ink);
+  font:400 17px/1.55 'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--cream);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.num{
+  font-family:'DM Serif Display',Georgia,serif;
+  line-height:1.08;
+  font-weight:400;
+}
+h1{font-size:clamp(42px,4.5vw,66px)}
+h2{font-size:clamp(34px,3vw,46px)}
+h3{font-size:25px}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button,.button{
+  display:inline-block;
+  padding:13px 22px;
+  border:1px solid var(--forest);
+  background:var(--forest);
+  color:var(--cream);
+  cursor:pointer;
+  font-weight:500;
+}
+button{min-height:50px}
+.wrap{max-width:1248px;margin:0 auto}
+
+/* Nav */
+.nav{
+  background:var(--forest);
+  color:var(--cream);
+  padding:18px max(24px,calc((100vw - 1248px)/2));
+  display:flex;
+  align-items:center;
+  gap:36px;
+  border-bottom:1px solid var(--hairline-light);
+}
+.logo{
+  font-size:26px;
+  letter-spacing:-.04em;
+  font-weight:400;
+  margin-right:auto;
+}
+/* Eyebrow: short Leaf green rule */
+.eyebrow{
+  font-size:13px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:20px;
+}
+.eyebrow:before{
+  content:"";
+  width:36px;
+  border-top:2.5px solid var(--leaf);
+  flex-shrink:0;
+}
+
+/* Water rise + smooth fluid sine drift & subtle water-plane shimmer */
+@keyframes riseWater{
+  from{transform:translateY(28px);opacity:0}
+  to{transform:translateY(0);opacity:1}
+}
+@keyframes waterDriftHero{
+  0%,100%{transform:translate3d(-32px,0.9px,0)}
+  50%{transform:translate3d(32px,-0.9px,0)}
+}
+@keyframes waterDriftKing{
+  0%,100%{transform:translate3d(36px,-1px,0)}
+  50%{transform:translate3d(-36px,1px,0)}
+}
+@keyframes waterSheenHero{
+  0%,100%{opacity:.22}
+  50%{opacity:.78}
+}
+@keyframes waterSheenKing{
+  0%,100%{opacity:.26}
+  50%{opacity:.74}
+}
+.hero-water .water-drift{
+  animation:waterDriftHero 16s ease-in-out infinite;
+  will-change:transform;
+}
+.hero-water .water-sheen{
+  animation:waterSheenHero 14.5s ease-in-out -3.5s infinite;
+  will-change:opacity;
+}
+.tides-water .water-drift{
+  animation:waterDriftKing 19s ease-in-out -6.5s infinite;
+  will-change:transform;
+}
+.tides-water .water-sheen{
+  animation:waterSheenKing 17.5s ease-in-out -8.2s infinite;
+  will-change:opacity;
+}
+@media(prefers-reduced-motion:reduce){
+  .water-layer,
+  .water-drift,
+  .water-sheen{
+    animation:none!important;
+    transform:none!important;
+  }
+  .water-sheen{opacity:.35!important}
+}
+/* Hero with right-edge tide staff + 3 ft water line + unboxed bird slot */
+.hero{
+  position:relative;
+  min-height:610px;
+  overflow:hidden;
+  background:var(--forest-deep);
+  color:var(--cream);
+  display:flex;
+  align-items:center;
+}
+.hero .photo{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.hero:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(20,36,26,.88) 0%,rgba(20,36,26,.64) 46%,rgba(20,36,26,.22) 82%,rgba(20,36,26,.46) 100%);
+  z-index:1;
+}
+.hero-content{
+  position:relative;
+  z-index:3;
+  width:100%;
+  padding:64px 120px 158px 24px;
+}
+.hero-inner{max-width:680px}
+.hero p{
+  font-size:19px;
+  line-height:1.55;
+  max-width:640px;
+  margin:22px 0 28px;
+  color:rgba(246,243,236,.92);
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero .button{
+  background:var(--cream);
+  color:var(--ink);
+  border-color:var(--cream);
+}
+.hero .outline{
+  background:transparent;
+  color:var(--cream);
+  border-color:rgba(246,243,236,.75);
+}
+/* Hero tide staff + rising water plane (3 ft level) */
+.hero-water{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:148px;
+  z-index:2;
+  pointer-events:none;
+  animation:riseWater 1.1s ease-out both;
+}
+.hero-water svg{
+  display:block;
+  width:100%;
+  height:100%;
+}
+.tide-staff-hero{
+  position:absolute;
+  top:0;
+  right:0;
+  bottom:0;
+  width:92px;
+  z-index:3;
+  pointer-events:none;
+}
+.tide-staff-hero svg{
+  display:block;
+  width:100%;
+  height:100%;
+}
+    /* Playful hand-drawn scroll-driven shorebirds gliding nose-first across the sky */
+    .hero__doodles {
+      position: fixed;
+      top: 108px;
+      right: clamp(24px, 6vw, 96px);
+      z-index: 25;
+      width: 280px;
+      height: 170px;
+      pointer-events: none;
+      user-select: none;
+      transition: opacity 0.25s ease;
+    }
+    .doodle-bird {
+      position: absolute;
+      will-change: transform;
+      transition: transform 0.08s linear;
+    }
+    .doodle-bird svg { display: block; overflow: visible; }
+    .doodle-bird .frame { display: none; }
+    .doodle-bird[data-frame="0"] .frame-0 { display: inline; }
+    .doodle-bird[data-frame="1"] .frame-1 { display: inline; }
+    .doodle-bird[data-frame="2"] .frame-2 { display: inline; }
+
+    /* Quiet scroll-only companion doodle bird (freezes still when you stop scrolling) */
+    .scroll-bird-companion {
+      position: fixed;
+      right: 22px;
+      bottom: 26px;
+      z-index: 30;
+      width: 64px;
+      height: 50px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.12s ease-out;
+    }
+    .scroll-bird-companion.is-visible { opacity: 0.88; }
+    .scroll-bird-companion .frame { display: none; }
+    .scroll-bird-companion[data-frame="0"] .frame-0 { display: inline; }
+    .scroll-bird-companion[data-frame="1"] .frame-1 { display: inline; }
+    .scroll-bird-companion[data-frame="2"] .frame-2 { display: inline; }
+
+@media (max-width:980px){.hero__doodles{opacity:.85;right:86px;top:82px;width:190px;height:120px}}
+@media (prefers-reduced-motion:reduce){.doodle-bird,.scroll-bird-companion{transition:none!important;transform:none!important}}
+
+/* Hover: same slow photo zoom, dim-to-full lift and leaf line as the Paradise page */
+.shot{position:relative;overflow:hidden}
+.shot::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--leaf);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.shot svg{transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .4s ease-out}
+.tile h3{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0;transition:opacity .4s ease-out}
+.shot-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer;z-index:1}
+.shot-play:focus-visible{outline:3px solid var(--leaf);outline-offset:-3px}
+.clip{border:0;padding:0;background:#000;max-width:none;max-height:none}
+.clip::backdrop{background:rgba(20,34,24,.9)}
+.clip video{display:block;height:min(88vh,160vw);width:auto;max-width:92vw}
+.clip button{position:absolute;top:0;right:0;z-index:1;width:48px;height:48px;border:0;background:rgba(27,47,33,.85);color:var(--cream);font-size:24px;cursor:pointer}
+@media (hover:hover){
+  .shot svg{filter:brightness(.84) saturate(.85)}
+  .tile:hover .shot svg{transform:scale(1.07);filter:none}
+  .tile:hover .shot::after{transform:scaleX(1)}
+  .tile:hover h3{transform:translateX(8px)}
+  .shot.previewing video{opacity:1}
+}
+@media (prefers-reduced-motion:reduce){.shot svg,.shot::after,.shot video,.tile h3{transition:none}.tile:hover .shot svg,.tile:hover h3{transform:none}}
+
+/* Past walks: the Grow With Us photo effect on the three standing cards */
+@property --fade{syntax:"<percentage>";inherits:true;initial-value:100%}
+.recaps .shot{aspect-ratio:3/2}
+.recaps .shot img,.recaps .shot svg{display:block;width:100%;height:100%;object-fit:cover;transition:--fade .7s cubic-bezier(.2,.8,.2,1),opacity .4s ease-out,filter .4s ease-out,transform .9s cubic-bezier(.2,.8,.2,1)}
+@media (hover:hover){
+  .recaps .shot img,.recaps .shot svg{--fade:45%;opacity:.8;filter:saturate(.75);transform:scale(1.08);-webkit-mask-image:linear-gradient(180deg,#000 var(--fade),transparent calc(var(--fade) + 55%));mask-image:linear-gradient(180deg,#000 var(--fade),transparent calc(var(--fade) + 55%))}
+  .recaps .tile:hover .shot img,.recaps .tile:hover .shot svg{--fade:100%;opacity:1;filter:none;transform:scale(1)}
+}
+@media (prefers-reduced-motion:reduce){.recaps .shot img,.recaps .shot svg{transition:none;transform:none}}
+
+.recaps{position:relative;isolation:isolate;overflow:hidden;background:
+  radial-gradient(46% 70% at 4% 100%,rgba(168,196,152,.42),transparent 72%),
+  radial-gradient(50% 80% at 100% 8%,rgba(110,168,196,.34),transparent 72%),
+  radial-gradient(40% 60% at 58% 104%,rgba(232,196,128,.30),transparent 72%),
+  var(--cream)}
+.recaps-fill{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .45s ease-out}
+.recaps-fill.on{opacity:1}
+.recaps-fill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;opacity:0;transform:scale(1.08);transition:opacity .6s ease-out,transform 1.4s cubic-bezier(.2,.8,.2,1);filter:blur(6px) saturate(1.15)}
+.recaps-fill img.soft{filter:blur(12px) saturate(1.1)}
+.recaps-fill img.on{opacity:.8;transform:scale(1.02)}
+.recaps-fill::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(38% 60% at var(--glow-x,50%) 48%,color-mix(in srgb,var(--glow,#A8C498) 55%,transparent),transparent 75%),
+  linear-gradient(180deg,rgba(246,243,236,.74) 0,rgba(246,243,236,.6) 24%,rgba(246,243,236,.12) 42%,rgba(246,243,236,.3) 60%,rgba(246,243,236,.82) 72%,rgba(246,243,236,.86) 100%)}
+.recaps.filled .tile p,.recaps.filled .date{color:var(--ink)}
+.recaps .shot{background:var(--cream)}
+@media (prefers-reduced-motion:reduce){.recaps-fill,.recaps-fill img{transition:none;transform:none!important}}
+/* ---- merged page ---- */
+img{max-width:100%}
+figure{margin:0}
+h1,h2{text-wrap:balance}
+:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.nav :focus-visible,.hero :focus-visible,.tides :focus-visible,.storm :focus-visible,.stories :focus-visible,footer :focus-visible{outline-color:var(--cream)}
+section[id],header[id]{scroll-margin-top:12px}
+.section{padding:76px 24px}
+.text-link{border-bottom:1.5px solid currentColor;padding-bottom:2px;font-weight:600;white-space:nowrap}
+
+.nav .logo{padding-bottom:0}
+.nav .logo img{display:block;height:34px;width:auto}
+.nav a.nav-storm{border:1px solid var(--cream);padding:9px 16px;font-weight:600}
+.mobile-nav{display:none}
+.ready-bar{display:flex;align-items:center;justify-content:center;gap:8px 18px;padding:12px 24px;background:#f2c230;color:var(--ink);font-size:16px;line-height:1.35}
+.ready-bar strong{font-weight:700}
+.ready-bar .go{font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.ready-bar:hover{background:#ffd24a}
+.ready-bar:focus-visible{outline:3px solid var(--ink);outline-offset:-5px}
+@media(max-width:700px){.ready-bar{display:block;padding:11px 22px;font-size:15px}.ready-bar strong,.ready-bar .go{display:block}.ready-bar .more{display:none}}
+.nav{position:relative;z-index:50}
+@media(prefers-reduced-motion:reduce){.hero__doodles{position:absolute;top:25px}}
+.mobile-nav summary{list-style:none;cursor:pointer;font-size:24px;line-height:1;padding:8px}
+.mobile-nav summary::-webkit-details-marker{display:none}
+.mobile-nav div{position:absolute;left:0;right:0;top:100%;background:var(--forest);padding:8px 22px 16px;z-index:40}
+.mobile-nav div a{display:block;padding:10px 0}
+
+.hero .photo{display:block;object-position:50% 50%}
+.hero-water .water-drift,.tides-water .water-drift{transform-box:view-box}
+
+/* King tides and water levels: one body of blue water under a cream sky */
+.tides{position:relative;overflow:hidden;color:var(--cream);background:linear-gradient(180deg,var(--cream) 0 82px,#24607f 82px,#1c5272 45%,#123f5b 100%)}
+.tides-water{position:absolute;left:0;right:0;top:58px;height:28px;pointer-events:none;animation:riseWater 1.1s ease-out both}
+.tides-water svg{display:block;width:100%;height:100%;overflow:visible}
+.tide-staff-king{position:absolute;top:0;right:0;width:112px;height:224px;pointer-events:none}
+.tide-staff-king svg{display:block;width:100%;height:100%}
+.tides .wrap{position:relative;padding:0 24px}
+.band{display:flex;gap:28px;align-items:flex-end;justify-content:space-between;padding:116px 112px 0 0}
+.tides-dates{display:block;font-family:'DM Serif Display',Georgia,serif;font-size:clamp(34px,4vw,56px);font-weight:400;line-height:1.12;margin-bottom:8px}
+.tides-note{display:block;font-size:18px}
+.levels{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:start;padding:64px 0 76px}
+.shot{position:relative;overflow:hidden;display:block}
+button.levels-play{width:100%;padding:0;border:0;background:none;min-height:0;color:var(--cream)}
+.levels-play img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:52% 50%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.play-label{position:absolute;left:0;bottom:0;background:var(--forest);color:var(--cream);padding:12px 18px;font-size:17px;font-weight:600;text-align:left}
+.play-label small{font-weight:400;margin-left:6px;font-size:14px}
+@media(hover:hover){.levels-play:hover img{transform:scale(1.05)}}
+.levels figcaption{margin-top:10px;font-size:14px}
+.level-list{list-style:none;margin:28px 0 0;padding:0}
+.level-list li{display:grid;grid-template-columns:128px 1fr;gap:20px;align-items:baseline;border-top:1px solid var(--hairline-light);padding:14px 0}
+.level-list li.top{border-top:3px solid var(--leaf)}
+.level-list .num{font-size:38px}
+.level-list small{font-size:18px}
+.level-list p{font-size:16px}
+.source{font-size:14px;border-top:1px solid var(--hairline-light);padding-top:12px}
+
+/* Storm safety: deep water blue, yellow only on the label and button */
+.storm{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#0d2a3b;color:var(--cream)}
+.storm-photo{position:relative;display:block;min-height:480px}
+.storm-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 72%}
+.storm-copy{padding:64px max(24px,calc((100vw - 1248px)/2)) 64px 72px;align-self:center}
+.storm-tag{display:inline-block;background:#f2c230;color:var(--ink);font-weight:700;font-size:15px;padding:5px 11px;margin-bottom:18px}
+.storm h2{font-size:clamp(44px,5vw,72px)}
+.storm-copy>p:not(.storm-tag){max-width:560px;margin-top:16px;font-size:18px}
+.storm .storm-go{margin-top:26px;background:#f2c230;border-color:#f2c230;color:var(--ink);font-weight:700;font-size:18px;padding:16px 26px}
+.storm .storm-911{font-size:16px!important}
+.storm-911 a{text-decoration:underline;text-underline-offset:3px}
+
+/* Stories */
+.stories{background:var(--forest);color:var(--cream)}
+.stories .sub{margin-top:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}
+.tile h3{margin:14px 0 8px}
+.tile p{font-size:16px;line-height:1.5}
+.stories .shot{aspect-ratio:389/175}
+.stories .shot>img{display:block;width:100%;height:100%;object-fit:cover}
+.stories .shot video{object-position:center 40%}
+.duration{font-size:14px;letter-spacing:.04em;margin-top:12px}
+.play-mark{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;border:2px solid var(--cream);background:rgba(15,32,22,.72)}
+.play-mark:after{content:"";position:absolute;left:21px;top:16px;border-left:18px solid var(--cream);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.shot-play:hover{background:none}
+@media(hover:hover){
+  .stories .shot>img{filter:brightness(.84) saturate(.85);transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .4s ease-out}
+  .stories .tile.has-clip:hover .shot>img{transform:scale(1.07);filter:none}
+  .stories .tile:not(.has-clip) .shot::after{display:none}
+  .stories .tile:not(.has-clip):hover h3{transform:none}
+  .stories .shot.previewing .play-mark{opacity:0}
+}
+
+/* Recaps */
+.recaps .tile{border-top:1px solid var(--hairline);padding-top:14px}
+.recaps .tile p{color:var(--muted)}
+.date{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--muted);margin-top:14px}
+.recap-row{display:grid;grid-template-columns:1fr 2fr 3fr;gap:28px;align-items:baseline;border-top:1px solid var(--hairline);margin-top:40px;padding-top:20px}
+.recap-row .date{margin:0}
+.recap-row p{color:var(--muted)}
+.recaps.filled .tile p,.recaps.filled .date,.recaps.filled .recap-row p{color:var(--ink)}
+
+/* Field guide */
+.guide-lead{display:block;width:100%;height:min(48vw,640px);object-fit:cover;object-position:50% 34%}
+.guide-grid{display:grid;grid-template-columns:4fr 7fr;gap:60px;align-items:center;max-width:1296px;padding:64px 24px 76px}
+.guide-grid p{margin:20px 0}
+.guide-pages{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.guide-pages a{font-size:15px;font-weight:600}
+.guide-pages img{display:block;width:100%;height:auto;border:1px solid var(--hairline);margin-bottom:8px}
+
+/* Levee */
+.levee{border-top:1px solid var(--hairline)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.levee p{margin:18px 0}
+.split figure img{display:block;width:100%;height:auto}
+figcaption{margin-top:10px;font-size:14px}
+.levee figcaption{color:var(--muted)}
+
+/* Community engagement */
+.role{border-top:1px solid var(--hairline)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 441px;gap:96px;align-items:center}
+.intro p{margin:20px 0}
+.intro ul{padding-left:20px;line-height:1.85;margin:0}
+.map img{display:block;width:100%;height:auto}
+.map-copy{padding-top:18px}
+.map-copy h3{font-size:23px}
+.map-copy p{margin:7px 0 12px;color:var(--muted)}
+
+/* Partners */
+.partners{border-top:1px solid var(--hairline)}
+.partners .sub{margin-top:14px;color:var(--muted)}
+.partner-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;margin-top:28px}
+.partner{border-top:1px solid var(--hairline);padding:20px 0 26px}
+.partner img{display:block;height:64px;width:auto;max-width:170px;object-fit:contain;object-position:left center;margin-bottom:14px;mix-blend-mode:multiply}
+.partner h3{font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:17px;font-weight:700;line-height:1.3}
+.partner p{font-size:16px;margin:6px 0 8px;color:var(--muted)}
+.partner a{font-size:15px;color:var(--forest);border-bottom:1px solid var(--hairline);padding-bottom:1px}
+
+/* Stay connected */
+.capture{padding:40px 24px;border-top:1px solid var(--hairline)}
+.capture .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.capture h2{font-size:30px}
+.capture p{margin-top:4px;color:var(--muted)}
+
+footer{background:var(--forest-deep);color:var(--cream);padding:52px 24px}
+footer .wrap{display:flex;justify-content:space-between;gap:40px}
+footer .logo{margin:0}
+footer .logo img{display:block;height:30px;width:auto}
+footer p{max-width:420px;margin-top:10px}
+footer .links a{display:block;margin:8px 0}
+
+@media(max-width:1000px){
+  .storm-copy{padding-left:36px}
+  .levels{grid-template-columns:1fr 1fr;gap:36px}
+  .guide-grid,.intro{grid-template-columns:1fr}
+  .map{max-width:441px}
+  .partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav{gap:22px}
+}
+@media(max-width:860px){
+  .nav>a:not(.logo):not(.nav-storm){display:none}
+  .mobile-nav{display:block}
+}
+@media(max-width:700px){
+  body{font-size:16px}
+  .nav{padding:12px 22px;gap:14px}
+  .nav a.nav-storm{font-size:15px;padding:8px 12px}
+  .hero{min-height:680px;align-items:flex-end}
+  .hero:after{background:linear-gradient(0deg,rgba(20,36,26,.94) 0%,rgba(20,36,26,.84) 60%,rgba(20,36,26,.76) 80%,rgba(20,36,26,.24) 100%)}
+  .hero .photo{object-position:68% 50%}
+  .hero-content{padding:168px 96px 150px 22px}
+  .hero p{font-size:17px}
+  .hero h1{font-size:38px}
+  .hero h1 br{display:none}
+  .tide-staff-hero{width:88px}
+  .hero-water{height:130px}
+  .tides .wrap{padding:0 22px}
+  .band{display:block;padding:112px 0 0}
+  .band .text-link{display:inline-block;margin-top:18px}
+  .tides-dates{font-size:31px}
+  .tide-staff-king{width:96px}
+  .levels{grid-template-columns:1fr;gap:36px;padding:48px 0 56px}
+  .levels-play img{aspect-ratio:4/3}
+  .level-list li{grid-template-columns:96px 1fr;gap:14px}
+  .level-list .num{font-size:30px}
+  .section{padding:56px 22px}
+  .storm{grid-template-columns:1fr}
+  .storm-photo{min-height:0;height:230px;order:2}
+  .storm-copy{padding:40px 22px 36px}
+  .storm h2{font-size:42px}
+  .storm .storm-go{display:block;text-align:center;padding:17px 12px}
+  .grid3,.split{grid-template-columns:1fr;gap:34px}
+  .recap-row{grid-template-columns:1fr;gap:6px}
+  .guide-lead{height:auto;aspect-ratio:4/3;object-position:60% 40%}
+  .guide-grid{padding:44px 22px 56px;gap:28px}
+  .guide-pages{grid-template-columns:1fr}
+  .partner-grid{gap:0 20px}
+  .partner a{overflow-wrap:anywhere}
+  .capture .wrap{display:block}
+  .capture .button{margin-top:18px}
+  footer .wrap{display:block}
+  footer .links{margin-top:28px}
+  .scroll-bird-companion{display:none}
+}
+@media(prefers-reduced-motion:reduce){.levels-play img,.stories .shot>img{transition:none}.levels-play:hover img,.stories .tile:hover .shot>img{transform:none}}
+
+</style>
+</head>
+<body>
+
+<a class="ready-bar" href="https://plantifysociety.github.io/ready/"><strong>Ready for El Niño?</strong><span class="more">Live weather alerts, road closures, shelters and sandbags.</span><span class="go">Open the storm safety guide ↗</span></a>
+
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="https://www.plantify.org/"><img src="assets/plantify-logo-white-transparent.png" alt="Plantify"></a>
+  <a href="https://www.plantify.org/about.html">About</a>
+  <a href="https://www.plantify.org/what-we-do.html">What We Do</a>
+  <a class="active" href="#top" aria-current="page">Hayward Shoreline</a>
+  <a href="https://www.plantify.org/connect.html">Connect</a>
+  <a class="nav-storm" href="#storm">Storm safety</a>
+  <details class="mobile-nav"><summary aria-label="Menu">☰</summary><div>
+  <a href="https://www.plantify.org/about.html">About</a>
+  <a href="https://www.plantify.org/what-we-do.html">What We Do</a>
+  <a class="active" href="#top" aria-current="page">Hayward Shoreline</a>
+  <a href="https://www.plantify.org/connect.html">Connect</a>
+  </div></details>
+</nav>
+<script>document.querySelector('.mobile-nav div').addEventListener('click',e=>{if(e.target.closest('a'))e.target.closest('details').open=false})</script>
+
+<header class="hero" id="top">
+  <img class="photo" src="assets/hero.jpg" width="391" height="192" alt="Neighbors and a child walking a shoreline path beside the marsh">
+
+      <!--
+      HAND-DRAWN DOODLE SHOREBIRDS (3-frame flipbook tied strictly to scroll).
+      To swap in Rochelle's real sketches later, replace the 3 <g class="frame-X"> paths
+      with 3 tiny transparent PNGs or SVGs (wings up / glide / wings down).
+    -->
+    <div class="hero__doodles" aria-hidden="true">
+      <div class="doodle-bird" id="heroBird1" data-frame="0" style="top: 16px; left: 26px; width: 112px;">
+        <svg viewBox="0 0 120 80" fill="none" stroke="#F7F3EC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M36 47 C48 41, 67 40, 82 44 C73 54, 52 56, 36 47 Z" fill="rgba(247,243,236,0.14)" />
+          <path d="M82 44 L95 43 L83 47" />
+          <circle cx="76" cy="44" r="1.6" fill="#F7F3EC" stroke="none" />
+          <path d="M36 47 L22 44 M37 49 L25 53" stroke-width="2" />
+          <g class="frame frame-0">
+            <path d="M52 43 C44 25, 34 15, 22 10 C35 16, 48 22, 62 41" fill="rgba(184,230,250,0.22)" />
+            <path d="M62 42 C68 25, 76 16, 86 13 C78 22, 72 31, 68 42" stroke="#B8E6FA" stroke-width="2.2" />
+          </g>
+          <g class="frame frame-1">
+            <path d="M52 44 C41 36, 26 35, 14 39 C29 41, 44 43, 62 44" fill="rgba(184,230,250,0.22)" />
+            <path d="M63 42 C72 35, 84 34, 94 37" stroke="#B8E6FA" stroke-width="2.2" />
+          </g>
+          <g class="frame frame-2">
+            <path d="M54 48 C46 61, 38 69, 28 74 C40 66, 51 60, 64 49" fill="rgba(184,230,250,0.22)" />
+            <path d="M64 48 C70 58, 78 64, 86 67" stroke="#B8E6FA" stroke-width="2.2" />
+          </g>
+        </svg>
+      </div>
+
+      <div class="doodle-bird" id="heroBird2" data-frame="1" style="top: 76px; left: 150px; width: 78px; opacity: 0.85;">
+        <svg viewBox="0 0 120 80" fill="none" stroke="#F7F3EC" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M36 47 C48 41, 67 40, 82 44 C73 54, 52 56, 36 47 Z" fill="rgba(247,243,236,0.12)" />
+          <path d="M82 44 L94 43" />
+          <circle cx="76" cy="44" r="1.7" fill="#F7F3EC" stroke="none" />
+          <path d="M36 47 L23 45" stroke-width="2" />
+          <g class="frame frame-0">
+            <path d="M52 43 C44 25, 34 15, 22 10 C35 16, 48 22, 62 41" fill="rgba(184,230,250,0.2)" />
+            <path d="M62 42 C68 25, 76 16, 86 13" stroke="#B8E6FA" stroke-width="2.2" />
+          </g>
+          <g class="frame frame-1">
+            <path d="M52 44 C41 36, 26 35, 14 39 C29 41, 44 43, 62 44" fill="rgba(184,230,250,0.2)" />
+            <path d="M63 42 C72 35, 84 34, 94 37" stroke="#B8E6FA" stroke-width="2.2" />
+          </g>
+          <g class="frame frame-2">
+            <path d="M54 48 C46 61, 38 69, 28 74 C40 66, 51 60, 64 49" fill="rgba(184,230,250,0.2)" />
+            <path d="M64 48 C70 58, 78 64, 86 67" stroke="#B8E6FA" stroke-width="2.2" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+
+  <!-- Rising water plane + Leaf green wavy water line at 3 ft -->
+  <div class="hero-water water-layer" aria-hidden="true">
+    <svg viewBox="0 0 1440 148" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="heroWaterGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2A6887" stop-opacity="0.72"/>
+          <stop offset="100%" stop-color="#134766" stop-opacity="0.5"/>
+        </linearGradient>
+        <linearGradient id="heroSheenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#B8E6FA" stop-opacity="0.22"/>
+          <stop offset="50%" stop-color="#B8E6FA" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#B8E6FA" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g class="water-drift">
+        <path d="M-360,18 c60,-4 120,-4 180,0 c60,4 120,4 180,0 c60,-4 120,-4 180,0 c60,4 120,4 180,0 c60,-4 120,-4 180,0 c60,4 120,4 180,0 c60,-4 120,-4 180,0 c60,4 120,4 180,0 c60,-4 120,-4 180,0 c60,4 120,4 180,0 c60,-4 120,-4 180,0 c60,4 120,4 180,0 L1800,170 L-360,170 Z" fill="url(#heroWaterGrad)"/>
+        <path class="water-sheen" d="M-360,18 c60,-4 120,-4 180,0 c60,4 120,4 180,0 c60,-4 120,-4 180,0 c60,4 120,4 180,0 c60,-4 120,-4 180,0 c60,4 120,4 180,0 c60,-4 120,-4 180,0 c60,4 120,4 180,0 c60,-4 120,-4 180,0 c60,4 120,4 180,0 c60,-4 120,-4 180,0 c60,4 120,4 180,0 L1800,170 L-360,170 Z" fill="url(#heroSheenGrad)"/>
+        <path class="water-stroke" d="M-360,18 c60,-4 120,-4 180,0 c60,4 120,4 180,0 c60,-4 120,-4 180,0 c60,4 120,4 180,0 c60,-4 120,-4 180,0 c60,4 120,4 180,0 c60,-4 120,-4 180,0 c60,4 120,4 180,0 c60,-4 120,-4 180,0 c60,4 120,4 180,0 c60,-4 120,-4 180,0 c60,4 120,4 180,0" fill="none" stroke="#A8C498" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Right-edge vertical tide staff (0 to 6 ft, active at 3 ft) -->
+  <div class="tide-staff-hero" aria-hidden="true">
+    <svg viewBox="0 0 92 610" preserveAspectRatio="xMaxYMax meet">
+      <!-- Vertical staff spine -->
+      <line x1="76" y1="24" x2="76" y2="594" stroke="rgba(246,243,236,0.34)" stroke-width="1"/>
+      <!-- Foot marks: 6 ft down to 0 ft (78px per ft; 3 ft aligns with hero-water wave at y=480) -->
+      <!-- 6 ft -->
+      <line x1="62" y1="246" x2="76" y2="246" stroke="rgba(246,243,236,0.45)" stroke-width="1"/>
+      <text x="56" y="250" text-anchor="end" fill="rgba(246,243,236,0.58)" font-family="DM Sans, sans-serif" font-size="11">6 ft</text>
+      <line x1="69" y1="285" x2="76" y2="285" stroke="rgba(246,243,236,0.28)" stroke-width="1"/>
+      <!-- 5 ft -->
+      <line x1="62" y1="324" x2="76" y2="324" stroke="rgba(246,243,236,0.45)" stroke-width="1"/>
+      <text x="56" y="328" text-anchor="end" fill="rgba(246,243,236,0.58)" font-family="DM Sans, sans-serif" font-size="11">5 ft</text>
+      <line x1="69" y1="363" x2="76" y2="363" stroke="rgba(246,243,236,0.28)" stroke-width="1"/>
+      <!-- 4 ft -->
+      <line x1="62" y1="402" x2="76" y2="402" stroke="rgba(246,243,236,0.52)" stroke-width="1"/>
+      <text x="56" y="406" text-anchor="end" fill="rgba(246,243,236,0.65)" font-family="DM Sans, sans-serif" font-size="11">4 ft</text>
+      <line x1="69" y1="441" x2="76" y2="441" stroke="rgba(246,243,236,0.32)" stroke-width="1"/>
+      <!-- 3 ft ACTIVE LEVEL (Leaf green) -->
+      <line x1="0" y1="480" x2="82" y2="480" stroke="#A8C498" stroke-width="2.2"/>
+      <rect x="74" y="476" width="8" height="8" fill="#A8C498"/>
+      <text x="56" y="472" text-anchor="end" fill="#A8C498" font-family="DM Serif Display, Georgia, serif" font-size="24">3 ft</text>
+      <line x1="69" y1="519" x2="76" y2="519" stroke="rgba(168,196,152,0.45)" stroke-width="1"/>
+      <!-- 2 ft -->
+      <line x1="62" y1="558" x2="76" y2="558" stroke="rgba(168,196,152,0.65)" stroke-width="1"/>
+      <text x="56" y="562" text-anchor="end" fill="rgba(246,243,236,0.68)" font-family="DM Sans, sans-serif" font-size="11">2 ft</text>
+      <!-- Upper faint ticks for architectural continuity -->
+      <line x1="69" y1="207" x2="76" y2="207" stroke="rgba(246,243,236,0.22)" stroke-width="1"/>
+      <line x1="62" y1="168" x2="76" y2="168" stroke="rgba(246,243,236,0.30)" stroke-width="1"/>
+      <line x1="69" y1="129" x2="76" y2="129" stroke="rgba(246,243,236,0.18)" stroke-width="1"/>
+      <line x1="62" y1="90" x2="76" y2="90" stroke="rgba(246,243,236,0.24)" stroke-width="1"/>
+    </svg>
+  </div>
+
+  <div class="wrap hero-content">
+    <div class="hero-inner">
+      <div class="eyebrow">Hayward · San Leandro · San Lorenzo</div>
+      <h1>Hayward Eden Area<br> Resilience Collaborative</h1>
+      <p>A joint effort to safeguard the shorelines of Hayward, San Leandro, and San Lorenzo, a landscape of tidal marshes, trails, and wildlife that shields nearby neighborhoods and infrastructure from up to three feet of projected sea level rise.</p>
+      <div class="hero-actions">
+        <a class="button" href="#storm">Storm safety</a>
+        <a class="button outline" href="#guide">Explore the field guide</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="tides" id="king-tides">
+  <div class="tides-water water-layer" aria-hidden="true">
+    <svg viewBox="0 0 1440 28" preserveAspectRatio="none">
+      <g class="water-drift">
+        <path d="M-360,14 c60,-3.5 120,-3.5 180,0 c60,3.5 120,3.5 180,0 c60,-3.5 120,-3.5 180,0 c60,3.5 120,3.5 180,0 c60,-3.5 120,-3.5 180,0 c60,3.5 120,3.5 180,0 c60,-3.5 120,-3.5 180,0 c60,3.5 120,3.5 180,0 c60,-3.5 120,-3.5 180,0 c60,3.5 120,3.5 180,0 c60,-3.5 120,-3.5 180,0 c60,3.5 120,3.5 180,0 L1800,29 L-360,29 Z" fill="#24607f"/>
+        <path class="water-stroke" d="M-360,14 c60,-3.5 120,-3.5 180,0 c60,3.5 120,3.5 180,0 c60,-3.5 120,-3.5 180,0 c60,3.5 120,3.5 180,0 c60,-3.5 120,-3.5 180,0 c60,3.5 120,3.5 180,0 c60,-3.5 120,-3.5 180,0 c60,3.5 120,3.5 180,0 c60,-3.5 120,-3.5 180,0 c60,3.5 120,3.5 180,0 c60,-3.5 120,-3.5 180,0 c60,3.5 120,3.5 180,0 " fill="none" stroke="#A8C498" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="tide-staff-king" aria-hidden="true">
+    <svg viewBox="0 0 112 224" preserveAspectRatio="xMaxYMin meet">
+      <!-- Vertical staff spine -->
+      <line x1="92" y1="14" x2="92" y2="210" stroke="rgba(36,61,43,0.34)" stroke-width="1"/>
+      <!-- 10 ft -->
+      <line x1="78" y1="26" x2="92" y2="26" stroke="rgba(36,61,43,0.45)" stroke-width="1"/>
+      <text x="72" y="30" text-anchor="end" fill="#4B5A50" font-family="DM Sans, sans-serif" font-size="11">10 ft</text>
+      <line x1="85" y1="49" x2="92" y2="49" stroke="rgba(36,61,43,0.25)" stroke-width="1"/>
+      <!-- 9 ft ACTIVE LEVEL (Leaf green line aligned with wave at y=72 + DM Serif readout) -->
+      <line x1="0" y1="72" x2="98" y2="72" stroke="#A8C498" stroke-width="2.5"/>
+      <rect x="89" y="68" width="9" height="8" fill="#A8C498"/>
+      <text x="72" y="64" text-anchor="end" fill="#243D2B" font-family="DM Serif Display, Georgia, serif" font-size="28">9 ft</text>
+      <line x1="85" y1="95" x2="92" y2="95" stroke="rgba(246,243,236,0.4)" stroke-width="1"/>
+      <!-- 8 ft -->
+      <line x1="78" y1="118" x2="92" y2="118" stroke="rgba(246,243,236,0.48)" stroke-width="1"/>
+      <text x="72" y="122" text-anchor="end" fill="#F6F3EC" font-family="DM Sans, sans-serif" font-size="11">8 ft</text>
+      <line x1="85" y1="141" x2="92" y2="141" stroke="rgba(246,243,236,0.28)" stroke-width="1"/>
+      <!-- 7 ft -->
+      <line x1="78" y1="164" x2="92" y2="164" stroke="rgba(246,243,236,0.48)" stroke-width="1"/>
+      <text x="72" y="168" text-anchor="end" fill="#F6F3EC" font-family="DM Sans, sans-serif" font-size="11">7 ft</text>
+      <line x1="85" y1="187" x2="92" y2="187" stroke="rgba(246,243,236,0.28)" stroke-width="1"/>
+      <!-- 6 ft -->
+      <line x1="78" y1="206" x2="92" y2="206" stroke="rgba(246,243,236,0.40)" stroke-width="1"/>
+      <text x="72" y="210" text-anchor="end" fill="#F6F3EC" font-family="DM Sans, sans-serif" font-size="11">6 ft</text>
+    </svg>
+  </div>
+
+  <div class="wrap">
+    <div class="band">
+      <div>
+        <div class="eyebrow" style="margin-bottom:10px">Upcoming king tides</div>
+        <!-- EDIT KING TIDE DATES HERE -->
+        <strong class="tides-dates">Dec 23–25 &amp; Jan 21–22</strong>
+        <span class="tides-note">A king tide and a strong winter storm together could push water to 9 ft or higher.</span>
+      </div>
+      <a class="text-link" href="https://acalert.org">Alameda County flood alerts ↗</a>
+    </div>
+    <div class="levels">
+      <figure>
+        <button class="shot levels-play js-clip" type="button" aria-label="Play video: Why King Tides Hit 9 Feet, 33 seconds">
+          <img src="assets/kris-may-workshop.jpg" width="1400" height="934" loading="lazy" alt="Dr. Kris May presenting beside a screen of ocean temperature maps">
+          <span class="play-label">▶ Why king tides hit 9 feet <small>0:33</small></span>
+        </button>
+        <figcaption>Dr. Kris May at the November 14 workshop.</figcaption>
+      </figure>
+      <div>
+        <h2>How winter water levels add up</h2>
+        <ol class="level-list">
+          <li class="top"><span class="num">9.0+<small> ft</small></span><div><strong>Storm</strong><p>Low pressure, wind, waves, heavy rain, and high rivers.</p></div></li>
+          <li><span class="num">~8.5<small> ft</small></span><div><strong>Kelvin wave</strong><p>A very long wave that forms as El Niño develops, adding 6 to 12 inches.</p></div></li>
+          <li><span class="num">~8.0<small> ft</small></span><div><strong>Warmer water</strong><p>Warm water expands, adding about 12 inches.</p></div></li>
+          <li><span class="num">~7.0<small> ft</small></span><div><strong>King tide</strong><p>The highest predicted tides of the year, about 12 inches above the daily high.</p></div></li>
+          <li><span class="num">~5.9<small> ft</small></span><div><strong>Daily high tide</strong><p>The average daily high tide.</p></div></li>
+        </ol>
+        <p class="source">Each level adds to the one below it. Source: Dr. Kris May, November 14, 2026. Feet NAVD88 at the Presidio tide gauge in San Francisco, not flood depth in Hayward. The 9 ft figure is her estimate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="storm" id="storm" aria-labelledby="storm-h">
+  <a class="storm-photo" href="https://plantifysociety.github.io/ready/" tabindex="-1" aria-hidden="true"><img src="assets/storm-ready-guides.jpg" width="1160" height="1200" loading="lazy" alt=""></a>
+  <div class="storm-copy">
+    <p class="storm-tag">Storm safety</p>
+    <h2 id="storm-h">Ready for El Niño</h2>
+    <p>Check live weather alerts, road closures, creek and Bay water levels, and power outages. Find shelters, charging centers, and sandbags near you.</p>
+    <p>For Hayward, San Leandro, San Lorenzo, Castro Valley, and up Crow Canyon.</p>
+    <a class="button storm-go" href="https://plantifysociety.github.io/ready/">Open the storm safety guide ↗</a>
+    <p class="storm-911">In an emergency, call 911. Sign up for county alerts at <a href="https://acalert.org">acalert.org</a>.</p>
+  </div>
+</section>
+
+<section class="section stories">
+  <div class="wrap">
+    <div class="eyebrow">Watch &amp; learn · Shoreline series</div>
+    <h2>Short Stories from the Hayward Shoreline</h2>
+    <p class="sub">Videos on king tides, the First Mile Horizontal Levee, and community stewardship.</p>
+    <div class="grid3">
+      <article class="tile has-clip">
+        <div class="shot"><img src="assets/clip-still.jpg" width="720" height="324" loading="lazy" alt="Tidal flat with pools of water under a blue sky"><video src="assets/king-tides.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="play-mark" aria-hidden="true"></span><button class="shot-play js-clip" type="button" aria-label="Play Why King Tides Hit 9 Feet"></button></div>
+        <div class="duration">0:33</div>
+        <h3>Why King Tides Hit 9 Feet</h3>
+        <p>Dr. Kris May on historic water levels and acalert.org</p>
+      </article>
+      <article class="tile">
+        <div class="shot"><img src="assets/ebda-workshop-talk.jpg" width="1200" height="800" loading="lazy" alt="A presenter using both hands to show the slope of a levee"></div>
+        <div class="duration">Video coming soon</div>
+        <h3>First Mile Horizontal Levee</h3>
+        <p>How living tidal marshes absorb storm surge naturally</p>
+      </article>
+      <article class="tile">
+        <div class="shot"><img src="assets/nov14-levee-path.jpg" width="1200" height="800" loading="lazy" alt="Participants gathered on the path beside the marsh"></div>
+        <div class="duration">Video coming soon</div>
+        <h3>Native Plants Holding the Edge</h3>
+        <p>Community stewardship along the Hayward marsh</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section recaps" id="past">
+  <div class="recaps-fill" aria-hidden="true"><img alt=""><img alt=""></div>
+  <div class="wrap">
+    <div class="eyebrow">Community recaps</div>
+    <h2>Past Shoreline Walks &amp; Workshops</h2>
+    <div class="grid3">
+      <article class="tile" data-fill="assets/walk-nov-14.jpg" data-glow="#E3B96A">
+        <div class="shot"><img src="assets/walk-nov-14.jpg" alt="Neighbors talking with a guide beside the marsh" loading="lazy"></div>
+        <div class="date">NOV 14, 2026</div>
+        <h3>Native Plant Ecosystem Walk &amp; Workshop</h3>
+        <p>Welcomed 40 community members to the shoreline in partnership with Dr. Kris May, CORE Response, and EBDA.</p>
+      </article>
+      <article class="tile" data-fill="assets/walk-jun-27.jpg" data-glow="#A8C498">
+        <div class="shot"><img src="assets/walk-jun-27.jpg" alt="A volunteer showing a visitor the shoreline display" style="object-position:center 28%" loading="lazy"></div>
+        <div class="date">JUN 27, 2026</div>
+        <h3>Sea Level Rise Community Workshop</h3>
+        <p>Shared dozens of free trifold field guides and engaged neighbors around the First Mile Horizontal Levee Project.</p>
+      </article>
+      <article class="tile" data-fill="assets/jun12-spotting-scopes.jpg" data-glow="#7FB2CC">
+        <div class="shot"><img src="assets/jun12-spotting-scopes.jpg" alt="Participants looking through spotting scopes at the edge of the water" loading="lazy"></div>
+        <div class="date">JUN 12, 2026</div>
+        <h3>Behind the Scenes at Tern Town</h3>
+        <p>Shorebird biologist David “Doc Quack” Riensche led a walk past nesting birds. The group saw Black-necked Stilts, Black Skimmers, California Least Terns, and many chicks.</p>
+      </article>
+    </div>
+    <article class="recap-row">
+      <div class="date">February 2026</div>
+      <h3>Winter Shoreline Walk</h3>
+      <p>A community walk on migratory birds, the change of season, and native plants coming up after winter.</p>
+    </article>
+  </div>
+</section>
+
+<section class="guide" id="guide">
+  <img class="guide-lead" src="assets/field-guide-in-hand.jpg" width="1600" height="1067" loading="lazy" alt="A walk leader holding the shoreline field guide in front of the marsh">
+  <div class="wrap guide-grid">
+    <div>
+      <div class="eyebrow">Free printable resource</div>
+      <h2>Plantify’s Shoreline<br> Field Guide</h2>
+      <p>An introductory trifold guide to the native plants and shorebirds found along the Hayward shoreline. Developed as part of Plantify’s educational work around the First Mile Horizontal Levee.</p>
+      <a class="button" href="https://www.plantify.org/uploads/5/0/0/3/50032585/hayward___eden_area_shoreline_field_guide__adjusted_border_.pdf" download>Download the field guide ↗</a>
+    </div>
+    <div class="guide-pages">
+      <a href="assets/field-guide-outside.webp"><img src="assets/field-guide-outside.webp" width="1650" height="1275" loading="lazy" alt="Field guide, plant side: ten native plants, a map, and the cover"><span>Plants and map</span></a>
+      <a href="assets/field-guide-inside.webp"><img src="assets/field-guide-inside.webp" width="1650" height="1275" loading="lazy" alt="Field guide, bird side: shorebirds with markings and sizes"><span>Shorebirds</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section levee" id="levee">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">What is planned</div>
+      <h2>First Mile Horizontal Levee</h2>
+      <p>A horizontal levee has a long, gentle slope planted with native vegetation. The slope takes energy out of the tide, gives marsh wildlife a place to live, and improves water quality.</p>
+      <p>The First Mile project is planned along Oro Loma Marsh, between Bockman Canal and Sulphur Creek. The East Bay Dischargers Authority leads it with the San Francisco Estuary Partnership. Construction is expected in 2028 or later.</p>
+      <a class="text-link" href="https://www.sfestuary.org/first-mile-horizontal-levee/">Project page ↗</a>
+    </div>
+    <figure>
+      <img src="assets/horizontal-levee-sign.jpg" width="1600" height="1067" loading="lazy" alt="Outdoor sign with a cutaway drawing of a horizontal levee">
+      <figcaption>The horizontal levee sign on the November 14 walk route.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section role">
+  <div class="wrap intro">
+    <div>
+      <div class="eyebrow">Plantify’s role</div>
+      <h2>Community Engagement<br> along the Shoreline</h2>
+      <p>Plantify is a community engagement partner for the Hayward Eden Area Resilience Collaborative. Our role is to connect local residents, families, and youth to the shoreline through accessible, place-based education.</p>
+      <ul>
+        <li>Creating free native plant and shorebird educational resources</li>
+        <li>Hosting guided shoreline walks and community workshops</li>
+        <li>Sharing nature-based adaptation projects, including First Mile Horizontal Levee and HASPA</li>
+        <li>Working alongside collaborative partners on community and Tribal outreach</li>
+      </ul>
+    </div>
+    <div class="map">
+      <img src="assets/haspa-master-plan.webp" width="441" height="571" loading="lazy" alt="Hayward Shoreline Master Plan map with the First Mile Horizontal Levee, Hayward Nature-Based Solutions, and Restore Hayward Marsh projects outlined">
+      <div class="map-copy">
+        <h3>HASPA Master Plan &amp; Shoreline Study Area</h3>
+        <p>Hayward Area Shoreline Planning Agency corridor map</p>
+        <a class="text-link" href="https://www.ebparks.org/hayward-area-shoreline-planning-agency-haspa">Explore the master plan ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section partners" id="partners">
+  <div class="wrap">
+    <div class="eyebrow">Collaborative partners</div>
+    <h2>Explore Our 8 Shoreline Partners</h2>
+    <p class="sub">The Hayward Eden Area Resilience Collaborative connects regional agencies and community organizations.</p>
+    <div class="partner-grid">
+      <article class="partner"><img src="assets/partner-sfep.png" alt="" loading="lazy"><h3>SF Estuary Partnership</h3><p>Collaborative Lead</p><a href="https://sfestuary.org">sfestuary.org ↗</a></article>
+      <article class="partner"><img src="assets/partner-ebrpd.png" alt="" loading="lazy"><h3>East Bay Regional Parks</h3><p>HASPA Master Plan</p><a href="https://ebparks.org">ebparks.org ↗</a></article>
+      <article class="partner"><img src="assets/partner-ebda.png" alt="" loading="lazy"><h3>East Bay Dischargers Authority</h3><p>First Mile Levee</p><a href="https://ebda.org">ebda.org ↗</a></article>
+      <article class="partner"><img src="assets/partner-hard.png" alt="" loading="lazy"><h3>Hayward Area Rec &amp; Park</h3><p>Shoreline Trails &amp; Parks</p><a href="https://haywardrec.org">haywardrec.org ↗</a></article>
+      <article class="partner"><img src="assets/partner-greenbelt-alliance.png" alt="" loading="lazy"><h3>Greenbelt Alliance</h3><p>Climate Resilience</p><a href="https://greenbelt.org">greenbelt.org ↗</a></article>
+      <article class="partner"><img src="assets/partner-city-of-hayward.jpg" alt="" loading="lazy"><h3>City of Hayward</h3><p>HASPA Governance</p><a href="https://hayward-ca.gov">hayward-ca.gov ↗</a></article>
+      <article class="partner"><img src="assets/partner-teach-earth-action.png" alt="" loading="lazy"><h3>Teach Earth Action</h3><p>Youth &amp; Education</p><a href="https://teachearthaction.org">teachearthaction.org ↗</a></article>
+      <article class="partner"><img src="assets/partner-acmad.png" alt="" loading="lazy"><h3>Alameda County Mosquito</h3><p>Marsh Ecology &amp; Health</p><a href="https://mosquitoes.org">mosquitoes.org ↗</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="capture">
+  <div class="wrap">
+    <div>
+      <h2>Stay connected to the shoreline</h2>
+      <p>Get updates about walks, workshops, and resources.</p>
+    </div>
+    <a class="button" href="https://www.plantify.org/connect.html">Get in touch</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="https://www.plantify.org/"><img src="assets/plantify-logo-white-transparent.png" alt="Plantify"></a>
+      <p>Connecting East Bay communities to native plants, tidal marshes, and climate resilience.</p>
+    </div>
+    <div class="links">
+      <strong>Shoreline resources</strong>
+      <a href="https://www.plantify.org/uploads/5/0/0/3/50032585/hayward___eden_area_shoreline_field_guide__adjusted_border_.pdf" target="_blank" rel="noopener">Field Guide (PDF) ↗</a>
+      <a href="https://acalert.org">Alameda County Flood Alerts ↗</a>
+      <a href="#partners">Collaborative Partners</a>
+    </div>
+  </div>
+</footer>
+
+  <!-- Quiet scroll-only companion doodle bird (freezes still when you stop scrolling) -->
+  <div class="scroll-bird-companion" id="scrollBird" data-frame="0" aria-hidden="true">
+    <svg viewBox="0 0 120 80" fill="none" stroke="#1E5C7A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M36 47 C48 41, 67 40, 82 44 C73 54, 52 56, 36 47 Z" fill="#F7F3EC" />
+      <path d="M82 44 L95 43 L83 47" />
+      <circle cx="76" cy="44" r="1.9" fill="#18221A" stroke="none" />
+      <path d="M36 47 L22 44" stroke-width="2.4" />
+      <g class="frame frame-0">
+        <path d="M52 43 C44 25, 34 15, 22 10 C35 16, 48 22, 62 41" fill="#E9F3F7" />
+        <path d="M62 42 C68 25, 76 16, 86 13" stroke="#1A3A22" stroke-width="2.4" />
+      </g>
+      <g class="frame frame-1">
+        <path d="M52 44 C41 36, 26 35, 14 39 C29 41, 44 43, 62 44" fill="#E9F3F7" />
+        <path d="M63 42 C72 35, 84 34, 94 37" stroke="#1A3A22" stroke-width="2.4" />
+      </g>
+      <g class="frame frame-2">
+        <path d="M54 48 C46 61, 38 69, 28 74 C40 66, 51 60, 64 49" fill="#E9F3F7" />
+        <path d="M64 48 C70 58, 78 64, 86 67" stroke="#1A3A22" stroke-width="2.4" />
+      </g>
+    </svg>
+  </div>
+
+<dialog class="clip" id="kingTideClip" aria-label="Why King Tides Hit 9 Feet">
+  <button type="button" aria-label="Close video">×</button>
+  <video src="assets/king-tides.mp4" controls playsinline preload="none"></video>
+</dialog>
+<script>
+(function(){
+  const pre=document.querySelector('.stories .shot video'),shot=pre.parentElement,tile=shot.closest('.tile');
+  const box=document.getElementById('kingTideClip'),full=box.querySelector('video');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(hover:hover)').matches;
+  const stop=()=>{shot.classList.remove('previewing');pre.pause()};
+  if(!still){tile.addEventListener('mouseenter',()=>{shot.classList.add('previewing');pre.play().catch(stop)});tile.addEventListener('mouseleave',stop)}
+  document.querySelectorAll('.js-clip').forEach(b=>b.addEventListener('click',()=>{stop();box.showModal();full.currentTime=0;full.play().catch(()=>{})}));
+  box.querySelector('button').addEventListener('click',()=>box.close());
+  box.addEventListener('click',e=>{if(e.target===box)box.close()});
+  box.addEventListener('close',()=>full.pause());
+})();
+</script>
+<script>
+(function(){
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const heroBird1=document.getElementById('heroBird1'),heroBird2=document.getElementById('heroBird2'),scrollBird=document.getElementById('scrollBird'),heroDoodles=document.querySelector('.hero__doodles');
+ let lastY=window.scrollY||0,facingLeft=true;
+ function onScroll(){const y=window.scrollY||0;if(Math.abs(y-lastY)>1){facingLeft=y>=lastY;lastY=y}
+  const a=Math.floor(y/26)%3,b=(a+1)%3,c=Math.floor(y/52)%3;
+  if(!reduced){if(y>4){heroBird1.dataset.frame=a;heroBird2.dataset.frame=b}
+   const p=Math.min(y/720,1),span=Math.max(window.innerWidth*.88,920),flip=facingLeft?-1:1;
+   heroBird1.style.transform=`translate3d(${-p*span}px,${Math.sin(y*.024)*10-p*18}px,0) scaleX(${flip})`;
+   heroBird2.style.transform=`translate3d(${-p*span*.84}px,${Math.cos(y*.026)*9-p*8}px,0) scaleX(${flip})`;
+   if(heroDoodles)heroDoodles.style.opacity=y>680?'0':'1';
+   if(y>600){scrollBird.classList.add('is-visible');scrollBird.dataset.frame=c;scrollBird.style.transform=`translate3d(0,${Math.sin(y*.025)*6}px,0) rotate(${Math.cos(y*.025)*4}deg)`}
+   else scrollBird.classList.remove('is-visible');}}
+ let tick=0;if(!reduced)setInterval(()=>{if((window.scrollY||0)<=4){tick=(tick+1)%3;heroBird1.dataset.frame=tick;heroBird2.dataset.frame=(tick+1)%3}},500);
+ window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+<script>
+(function(){
+  // Past walks: the hovered card's photo fills the section behind all three cards. Mouse only.
+  var sec=document.querySelector('.recaps'),fill=sec.querySelector('.recaps-fill'),imgs=fill.querySelectorAll('img'),cur=0,want='',timer;
+  function show(t){
+    clearTimeout(timer);
+    var url=t.dataset.fill,next=imgs[1-cur],s=sec.getBoundingClientRect(),r=t.getBoundingClientRect();
+    want=url;
+    fill.style.setProperty('--glow',t.dataset.glow);
+    fill.style.setProperty('--glow-x',Math.round(r.left-s.left+r.width/2)+'px');
+    function on(){fill.classList.add('on');sec.classList.add('filled')}
+    if(imgs[cur].getAttribute('src')===url){imgs[cur].classList.add('on');imgs[1-cur].classList.remove('on');return on()}
+    function swap(){if(want!==url)return;imgs[cur].classList.remove('on');next.classList.add('on');cur=1-cur;on()}
+    next.classList.toggle('soft','soft' in t.dataset);
+    if(next.getAttribute('src')===url&&next.complete)return swap();
+    next.onload=swap;next.src=url;
+  }
+  function hide(){timer=setTimeout(function(){want='';fill.classList.remove('on');sec.classList.remove('filled')},90)}
+  sec.querySelectorAll('.tile[data-fill]').forEach(function(t){
+    t.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')show(t)});
+    t.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hide()});
+  });
+})();
+</script>
+</body>
+</html>
