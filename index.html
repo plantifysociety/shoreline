@@ -661,23 +661,50 @@ footer{margin-top:-1px;background:linear-gradient(180deg,var(--sea-mid),var(--se
 </head>
 <body>
 
-<a class="ready-bar" href="https://plantifysociety.github.io/ready/"><strong>Ready for El Niño?</strong><span class="more">Live weather alerts, road closures, shelters and sandbags.</span><span class="go">Open the storm safety guide ↗</span></a>
+<style>/* Copy of the plantify.org menu. If a page is added or renamed in Weebly, update the list here too. */
+@font-face{font-family:Quicksand;font-weight:700;font-display:swap;src:url(assets/quicksand-700.woff2) format("woff2")}
+.site{position:relative;z-index:60;background:#232324;color:#767676;text-align:center;padding:52px 0 40px;font:700 12px/15px Quicksand,sans-serif}
+.site ul{list-style:none;margin:0;padding:0}.site a{display:block;color:inherit;text-decoration:none;border:0}.site button{display:none}
+.site-logo{width:200px;margin:0 auto 25px}.site-logo img{display:block;width:200px;height:100px}
+.site-menu>li{display:inline-block;position:relative;vertical-align:top;letter-spacing:2px;text-transform:uppercase;margin:0}.site-menu>li>a{padding:10px 14px}
+.site li:hover,.site li:focus-within,.site li.on{background:#3f3f3f;color:#a3a3a3}
+.site :focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.site li ul{display:none;position:absolute;left:0;top:100%;width:200px;background:#3f3f3f;color:#a3a3a3;text-align:left;text-transform:none;letter-spacing:0;font:700 13px/13px Raleway,Quicksand,sans-serif}
+.site li li{position:relative}.site li li a{padding:10px 15px}.site li li:hover{background:#343434;color:#a3a3a3}.site li li ul{left:100%;top:0}
+.site li:hover>ul,.site li:focus-within>ul{display:block}
+.site-toggle{display:none}
+@media(max-width:992px){.site{padding:0;height:65px;border-bottom:1px solid #fff}
+.site-logo{width:90px;margin:0 auto;padding-top:11px}.site-logo img{width:90px;height:45px}
+.site .site-toggle{display:block;position:absolute;left:13px;top:10px;width:48px;height:44px;padding:12px;background:none;border:0;cursor:pointer}
+.site-toggle i{display:block;height:3px;margin:0 0 5px;background:#fff}
+.site-menu{display:none;position:absolute;left:0;top:64px;width:275px;max-width:100%;padding:20px 15px!important;box-sizing:border-box;background:#232324;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.site.open .site-menu{display:block}.site-menu>li{display:block;margin:0 0 3px;font-size:13.5px}
+.site-menu>li>a{padding:14px 44px 14px 10px}.site li button{display:block;position:absolute;right:0;top:0;width:44px;height:43px;border:0;background:none;color:inherit;font:700 20px/1 Quicksand,sans-serif;cursor:pointer}
+.site li li a{padding:14px 44px 14px 20px}.site li button[aria-expanded=true]{transform:rotate(90deg)}
+.site li ul,.site li li ul{position:static;width:auto}.site li:hover>ul,.site li:focus-within>ul{display:none}.site li button[aria-expanded=true]+ul{display:block}}
+</style><nav class="site" aria-label="Main"><button class="site-toggle" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button><a class="site-logo" href="https://www.plantify.org/" target="_top"><img src="assets/plantify-site-logo.png" alt="Plantify" width="200" height="100"></a><ul class="site-menu">
+<li><a href="https://www.plantify.org/" target="_top">Home</a></li>
+<li><a href="https://www.plantify.org/about.html" target="_top">About</a><button type="button" aria-expanded="false" aria-label="About pages">›</button><ul><li><a href="https://www.plantify.org/our-team.html" target="_top">Our Team</a></li>
+<li><a href="https://www.plantify.org/what-we-do.html" target="_top">What We Do</a></li>
+<li><a href="https://www.plantify.org/healthy-soil.html" target="_top">HEALTHY SOIL</a><button type="button" aria-expanded="false" aria-label="HEALTHY SOIL pages">›</button><ul><li><a href="https://www.plantify.org/soilshop.html" target="_top">SoilSHOP</a></li>
+</ul></li>
+</ul></li>
+<li><a href="https://www.plantify.org/grow-with-us.html" target="_top">Grow With Us</a><button type="button" aria-expanded="false" aria-label="Grow With Us pages">›</button><ul><li><a href="https://www.plantify.org/stewards.html" target="_top">Stewards</a></li>
+</ul></li>
+<li><a href="https://www.plantify.org/paradise-community-garden.html" target="_top">Paradise Garden</a></li>
+<li><a href="https://www.plantify.org/purple.html" target="_top">Purple Tomato</a><button type="button" aria-expanded="false" aria-label="Purple Tomato pages">›</button><ul><li><a href="https://www.plantify.org/purple-press.html" target="_top">Seed to Salsa Press Release</a></li>
+</ul></li>
+<li class=on><a href="https://www.plantify.org/hayward-eden-shoreline.html" target="_top" aria-current="page">Hayward Shoreline</a></li>
+<li><a href="https://www.plantify.org/connect.html" target="_top">Connect</a><button type="button" aria-expanded="false" aria-label="Connect pages">›</button><ul><li><a href="https://www.plantify.org/autumn-2026-newsletter.html" target="_top">Autumn 2026 Newsletter</a></li>
+</ul></li>
+</ul></nav><script>(function(){var s=document.querySelector('.site'),t=s.querySelector('.site-toggle');
+t.onclick=function(){t.setAttribute('aria-expanded',s.classList.toggle('open'))};
+s.querySelectorAll('li button').forEach(function(b){b.onclick=function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')}});
+function shut(){s.classList.remove('open');t.setAttribute('aria-expanded','false')}
+document.addEventListener('click',function(e){if(!s.contains(e.target))shut()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){shut();if(s.contains(document.activeElement))document.activeElement.blur()}})})()</script>
 
-<nav class="nav" aria-label="Main">
-  <a class="logo" href="https://www.plantify.org/"><img src="assets/plantify-logo-white-transparent.png" alt="Plantify"></a>
-  <a href="https://www.plantify.org/about.html">About</a>
-  <a href="https://www.plantify.org/what-we-do.html">What We Do</a>
-  <a class="active" href="#top" aria-current="page">Hayward Shoreline</a>
-  <a href="https://www.plantify.org/connect.html">Connect</a>
-  <a class="nav-storm" href="#storm">Storm safety</a>
-  <details class="mobile-nav"><summary aria-label="Menu">☰</summary><div>
-  <a href="https://www.plantify.org/about.html">About</a>
-  <a href="https://www.plantify.org/what-we-do.html">What We Do</a>
-  <a class="active" href="#top" aria-current="page">Hayward Shoreline</a>
-  <a href="https://www.plantify.org/connect.html">Connect</a>
-  </div></details>
-</nav>
-<script>document.querySelector('.mobile-nav div').addEventListener('click',e=>{if(e.target.closest('a'))e.target.closest('details').open=false})</script>
+<a class="ready-bar" href="https://plantifysociety.github.io/ready/"><strong>Ready for El Niño?</strong><span class="more">Live weather alerts, road closures, shelters and sandbags.</span><span class="go">Open the storm safety guide ↗</span></a>
 
 <header class="hero" id="top">
   <img class="photo" src="assets/hero.jpg" width="391" height="192" alt="Neighbors and a child walking a shoreline path beside the marsh">
