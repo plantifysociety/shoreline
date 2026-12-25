@@ -1,0 +1,234 @@
+{
+  "banner": {
+    "heading": "Ready for El Niño?",
+    "text": "Live weather alerts, road closures, shelters and sandbags.",
+    "linkLabel": "Open the storm safety guide ↗",
+    "link": "https://plantifysociety.github.io/ready/"
+  },
+  "hero": {
+    "eyebrow": "Hayward · San Leandro · San Lorenzo",
+    "heading": "Hayward Eden Area\nResilience Collaborative",
+    "text": "A joint effort to safeguard the shorelines of Hayward, San Leandro, and San Lorenzo, a landscape of tidal marshes, trails, and wildlife that shields nearby neighborhoods and infrastructure from up to three feet of projected sea level rise.",
+    "photo": "/assets/hero.jpg",
+    "photoAlt": "Neighbors and a child walking a shoreline path beside the marsh"
+  },
+  "tides": {
+    "eyebrow": "Upcoming king tides",
+    "dates": "Dec 23–25\n& Jan 21–22",
+    "note": "A king tide and a strong winter storm together could push water to 9 ft or higher.",
+    "photo": "/assets/kris-may-workshop.jpg",
+    "photoAlt": "Dr. Kris May presenting beside a screen of ocean temperature maps",
+    "playLabel": "Why king tides hit 9 feet",
+    "caption": "Dr. Kris May at the November 14 workshop.",
+    "levelsHeading": "How winter water levels add up",
+    "levels": [
+      {
+        "shown": "9.0+",
+        "title": "Storm",
+        "text": "Low pressure, wind, waves, heavy rain, and high rivers."
+      },
+      {
+        "shown": "~8.5",
+        "title": "Kelvin wave",
+        "text": "A very long wave that forms as El Niño develops, adding 6 to 12 inches."
+      },
+      {
+        "shown": "~8.0",
+        "title": "Warmer water",
+        "text": "Warm water expands, adding about 12 inches."
+      },
+      {
+        "shown": "~7.0",
+        "title": "King tide",
+        "text": "The highest predicted tides of the year, about 12 inches above the daily high."
+      },
+      {
+        "shown": "~5.9",
+        "title": "Daily high tide",
+        "text": "The average daily high tide."
+      }
+    ],
+    "source": "Each level adds to the one below it. Source: Dr. Kris May, November 14, 2026. Feet NAVD88 at the Presidio tide gauge in San Francisco, not flood depth in Hayward. The 9 ft figure is her estimate."
+  },
+  "storm": {
+    "eyebrow": "Storm safety",
+    "heading": "Ready for El Niño",
+    "text": "Check live weather alerts, road closures, creek and Bay water levels, and power outages. Find shelters, charging centers, and sandbags near you.\n\nFor Hayward, San Leandro, San Lorenzo, Castro Valley, and up Crow Canyon.",
+    "photo": "/assets/storm-ready-guides.jpg",
+    "linkLabel": "Open the storm safety guide ↗",
+    "link": "https://plantifysociety.github.io/ready/"
+  },
+  "stories": {
+    "eyebrow": "Watch & learn · Shoreline series",
+    "heading": "Short Stories from the Hayward Shoreline",
+    "text": "Videos on king tides, the First Mile Horizontal Levee, and community stewardship.",
+    "items": [
+      {
+        "title": "Why King Tides Hit 9 Feet",
+        "text": "Dr. Kris May on historic water levels and acalert.org",
+        "note": "0:33",
+        "photo": "/assets/clip-still.jpg",
+        "photoAlt": "Tidal flat with pools of water under a blue sky",
+        "video": "/assets/king-tides.mp4"
+      },
+      {
+        "title": "First Mile Horizontal Levee",
+        "text": "How living tidal marshes absorb storm surge naturally",
+        "note": "Video coming soon",
+        "photo": "/assets/ebda-workshop-talk.jpg",
+        "photoAlt": "A presenter using both hands to show the slope of a levee"
+      },
+      {
+        "title": "Native Plants Holding the Edge",
+        "text": "Community stewardship along the Hayward marsh",
+        "note": "Video coming soon",
+        "photo": "/assets/nov14-levee-path.jpg",
+        "photoAlt": "Participants gathered on the path beside the marsh"
+      }
+    ]
+  },
+  "past": {
+    "eyebrow": "Community recaps",
+    "heading": "Past Shoreline Walks & Workshops",
+    "items": [
+      {
+        "date": "NOV 14, 2026",
+        "title": "Native Plant Ecosystem Walk & Workshop",
+        "text": "Welcomed 40 community members to the shoreline in partnership with Dr. Kris May, CORE Response, and EBDA.",
+        "photo": "/assets/walk-nov-14.jpg",
+        "photoAlt": "Neighbors talking with a guide beside the marsh"
+      },
+      {
+        "date": "JUN 27, 2026",
+        "title": "Sea Level Rise Community Workshop",
+        "text": "Shared dozens of free trifold field guides and engaged neighbors around the First Mile Horizontal Levee Project.",
+        "photo": "/assets/walk-jun-27.jpg",
+        "photoAlt": "A volunteer showing a visitor the shoreline display",
+        "photoFocus": "center 28%"
+      },
+      {
+        "date": "JUN 12, 2026",
+        "title": "Behind the Scenes at Tern Town",
+        "text": "Shorebird biologist David “Doc Quack” Riensche led a walk past nesting birds. The group saw Black-necked Stilts, Black Skimmers, California Least Terns, and many chicks.",
+        "photo": "/assets/jun12-spotting-scopes.jpg",
+        "photoAlt": "Participants looking through spotting scopes at the edge of the water"
+      }
+    ],
+    "earlier": [
+      {
+        "date": "February 2026",
+        "title": "Winter Shoreline Walk",
+        "text": "A community walk on migratory birds, the change of season, and native plants coming up after winter."
+      }
+    ]
+  },
+  "guide": {
+    "eyebrow": "Free printable resource",
+    "heading": "Plantify’s Shoreline\nField Guide",
+    "text": "An introductory trifold guide to the native plants and shorebirds found along the Hayward shoreline. Developed as part of Plantify’s educational work around the First Mile Horizontal Levee.",
+    "photo": "/assets/field-guide-in-hand.jpg",
+    "photoAlt": "A walk leader holding the shoreline field guide in front of the marsh",
+    "linkLabel": "Download the field guide ↗",
+    "link": "https://www.plantify.org/uploads/5/0/0/3/50032585/hayward___eden_area_shoreline_field_guide__adjusted_border_.pdf",
+    "pages": [
+      {
+        "title": "Plants and map",
+        "photo": "/assets/field-guide-outside.webp",
+        "photoAlt": "Field guide, plant side: ten native plants, a map, and the cover"
+      },
+      {
+        "title": "Shorebirds",
+        "photo": "/assets/field-guide-inside.webp",
+        "photoAlt": "Field guide, bird side: shorebirds with markings and sizes"
+      }
+    ]
+  },
+  "levee": {
+    "eyebrow": "What is planned",
+    "heading": "First Mile Horizontal Levee",
+    "text": "A horizontal levee has a long, gentle slope planted with native vegetation. The slope takes energy out of the tide, gives marsh wildlife a place to live, and improves water quality.\n\nThe First Mile project is planned along Oro Loma Marsh, between Bockman Canal and Sulphur Creek. The East Bay Dischargers Authority leads it with the San Francisco Estuary Partnership. Construction is expected in 2028 or later.",
+    "linkLabel": "Project page ↗",
+    "link": "https://www.sfestuary.org/first-mile-horizontal-levee/",
+    "photo": "/assets/horizontal-levee-sign.jpg",
+    "photoAlt": "Outdoor sign with a cutaway drawing of a horizontal levee",
+    "caption": "The horizontal levee sign on the November 14 walk route."
+  },
+  "role": {
+    "eyebrow": "Plantify’s role",
+    "heading": "Community Engagement\nalong the Shoreline",
+    "text": "Plantify is a community engagement partner for the Hayward Eden Area Resilience Collaborative. Our role is to connect local residents, families, and youth to the shoreline through accessible, place-based education.",
+    "points": [
+      "Creating free native plant and shorebird educational resources",
+      "Hosting guided shoreline walks and community workshops",
+      "Sharing nature-based adaptation projects, including First Mile Horizontal Levee and HASPA",
+      "Working alongside collaborative partners on community and Tribal outreach"
+    ],
+    "photo": "/assets/haspa-master-plan.webp",
+    "photoAlt": "Hayward Shoreline Master Plan map with the First Mile Horizontal Levee, Hayward Nature-Based Solutions, and Restore Hayward Marsh projects outlined",
+    "mapHeading": "HASPA Master Plan & Shoreline Study Area",
+    "caption": "Hayward Area Shoreline Planning Agency corridor map",
+    "linkLabel": "Explore the master plan ↗",
+    "link": "https://www.ebparks.org/hayward-area-shoreline-planning-agency-haspa"
+  },
+  "partners": {
+    "eyebrow": "Collaborative partners",
+    "heading": "Explore Our 8 Shoreline Partners",
+    "text": "The Hayward Eden Area Resilience Collaborative connects regional agencies and community organizations.",
+    "items": [
+      {
+        "title": "SF Estuary Partnership",
+        "text": "Collaborative Lead",
+        "photo": "/assets/partner-sfep.png",
+        "link": "https://sfestuary.org"
+      },
+      {
+        "title": "East Bay Regional Parks",
+        "text": "HASPA Master Plan",
+        "photo": "/assets/partner-ebrpd.png",
+        "link": "https://ebparks.org"
+      },
+      {
+        "title": "East Bay Dischargers Authority",
+        "text": "First Mile Levee",
+        "photo": "/assets/partner-ebda.png",
+        "link": "https://ebda.org"
+      },
+      {
+        "title": "Hayward Area Rec & Park",
+        "text": "Shoreline Trails & Parks",
+        "photo": "/assets/partner-hard.png",
+        "link": "https://haywardrec.org"
+      },
+      {
+        "title": "Greenbelt Alliance",
+        "text": "Climate Resilience",
+        "photo": "/assets/partner-greenbelt-alliance.png",
+        "link": "https://greenbelt.org"
+      },
+      {
+        "title": "City of Hayward",
+        "text": "HASPA Governance",
+        "photo": "/assets/partner-city-of-hayward.jpg",
+        "link": "https://hayward-ca.gov"
+      },
+      {
+        "title": "Teach Earth Action",
+        "text": "Youth & Education",
+        "photo": "/assets/partner-teach-earth-action.png",
+        "link": "https://teachearthaction.org"
+      },
+      {
+        "title": "Alameda County Mosquito",
+        "text": "Marsh Ecology & Health",
+        "photo": "/assets/partner-acmad.png",
+        "link": "https://mosquitoes.org"
+      }
+    ]
+  },
+  "closing": {
+    "heading": "Stay connected to the shoreline",
+    "text": "Get updates about walks, workshops, and resources.",
+    "linkLabel": "Get in touch",
+    "link": "https://www.plantify.org/connect.html"
+  }
+}
