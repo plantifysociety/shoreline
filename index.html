@@ -661,58 +661,177 @@ footer{margin-top:-1px;background:linear-gradient(180deg,var(--sea-mid),var(--se
 </head>
 <body>
 
-<style>/* Copy of the plantify.org menu. If a page is added or renamed in Weebly, update the list here too. */
-@font-face{font-family:Quicksand;font-weight:700;font-display:swap;src:url(assets/quicksand-700.woff2) format("woff2")}
-.site{position:relative;z-index:60;background:#232324;color:#767676;text-align:center;padding:52px 0 16px;font:700 12px/15px Quicksand,sans-serif}
-.site ul{list-style:none;margin:0;padding:0}.site a{display:block;color:inherit;text-decoration:none;border:0}.site button{display:none}
-.site-logo{width:200px;margin:0 auto 25px}.site-logo img{display:block;width:200px;height:100px}
-.site-menu>li{display:inline-block;position:relative;vertical-align:top;letter-spacing:1.2px;text-transform:uppercase;margin:0}.site-menu>li>a{padding:10px 9px}
-.site .site-give{margin-left:14px;background:none}.site .site-give a,.site .site-donate{background:#f7f3ec;color:#1a3a22;border-radius:999px}.site .site-give a{padding:10px 18px}.site .site-give a:hover,.site .site-donate:hover{background:#e6decd}
-.site .site-donate{display:none}
-.site li:hover,.site li:focus-within,.site li.on{background:#3f3f3f;color:#a3a3a3}
-.site :focus-visible{outline:2px solid #fff;outline-offset:-2px}
-.site li ul{display:none;position:absolute;left:0;top:100%;width:200px;background:#3f3f3f;color:#a3a3a3;text-align:left;text-transform:none;letter-spacing:0;font:700 13px/13px Raleway,Quicksand,sans-serif}
-.site li li{position:relative}.site li li a{padding:10px 15px}.site li li:hover{background:#343434;color:#a3a3a3}.site li li ul{left:100%;top:0}
-.site li:hover>ul,.site li:focus-within>ul{display:block}
-.site-toggle{display:none}
-@media(max-width:992px){.site{padding:0;height:65px;border-bottom:1px solid #fff}
-.site-logo{width:90px;margin:0 auto;padding-top:11px}.site-logo img{width:90px;height:45px}
-.site .site-toggle{display:block;position:absolute;left:13px;top:10px;width:48px;height:44px;padding:12px;background:none;border:0;cursor:pointer}
-.site .site-donate{display:block;position:absolute;top:14px;right:12px;padding:0 15px;font:700 12px/36px Quicksand,sans-serif;letter-spacing:1px;text-transform:uppercase}
-.site .site-give{margin:8px 0 0 10px;display:inline-block}
-.site-toggle i{display:block;height:3px;margin:0 0 5px;background:#fff}
-.site-menu{display:none;position:absolute;left:0;top:64px;width:275px;max-width:100%;padding:20px 15px!important;box-sizing:border-box;background:#232324;text-align:left;box-shadow:0 12px 30px rgba(0,0,0,.4)}
-.site.open .site-menu{display:block}.site-menu>li{display:block;margin:0 0 3px;font-size:13.5px}
-.site-menu>li>a{padding:14px 44px 14px 10px}.site li button{display:block;position:absolute;right:0;top:0;width:44px;height:43px;border:0;background:none;color:inherit;font:700 20px/1 Quicksand,sans-serif;cursor:pointer}
-.site li li a{padding:14px 44px 14px 20px}.site li button[aria-expanded=true]{transform:rotate(90deg)}
-.site li ul,.site li li ul{position:static;width:auto}.site li:hover>ul,.site li:focus-within>ul{display:none}.site li button[aria-expanded=true]+ul{display:block}}
-</style><nav class="site" aria-label="Main"><button class="site-toggle" type="button" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button><a class="site-logo" href="https://www.plantify.org/" target="_top"><img src="assets/plantify-site-logo.png" alt="Plantify" width="200" height="100"></a><a class="site-donate" href="https://givebutter.com/xvSVgS" target="_blank" rel="noopener">Donate</a><ul class="site-menu">
-<li><a href="https://www.plantify.org/" target="_top">Home</a></li>
-<li><a href="https://www.plantify.org/about.html" target="_top">About</a><button type="button" aria-expanded="false" aria-label="About pages">›</button><ul><li><a href="https://www.plantify.org/our-team.html" target="_top">Our Team</a></li>
-<li><a href="https://www.plantify.org/what-we-do.html" target="_top">What We Do</a></li>
-<li><a href="https://www.plantify.org/healthy-soil.html" target="_top">HEALTHY SOIL</a><button type="button" aria-expanded="false" aria-label="HEALTHY SOIL pages">›</button><ul><li><a href="https://www.plantify.org/soilshop.html" target="_top">SoilSHOP</a></li>
-</ul></li>
-</ul></li>
-<li><a href="https://www.plantify.org/grow-with-us.html" target="_top">Grow With Us</a><button type="button" aria-expanded="false" aria-label="Grow With Us pages">›</button><ul><li><a href="https://www.plantify.org/stewards.html" target="_top">Stewards</a></li>
-</ul></li>
-<li><a href="https://www.plantify.org/paradise-community-garden.html" target="_top">Paradise Garden</a></li>
-<li><a href="https://www.plantify.org/purple.html" target="_top">Purple Tomato</a><button type="button" aria-expanded="false" aria-label="Purple Tomato pages">›</button><ul><li><a href="https://www.plantify.org/purple-press.html" target="_top">Seed to Salsa Press Release</a></li>
-</ul></li>
-<li class=on><a href="https://www.plantify.org/hayward-eden-shoreline.html" target="_top" aria-current="page">Hayward Shoreline</a></li>
-<li><a href="https://www.plantify.org/connect.html" target="_top">Connect</a><button type="button" aria-expanded="false" aria-label="Connect pages">›</button><ul><li><a href="https://www.plantify.org/autumn-2026-newsletter.html" target="_top">Autumn 2026 Newsletter</a></li>
-</ul></li>
-<li class="site-give"><a href="https://givebutter.com/xvSVgS" target="_blank" rel="noopener">Donate</a></li>
-</ul></nav><script>(function(){var s=document.querySelector('.site'),t=s.querySelector('.site-toggle');
-t.onclick=function(){t.setAttribute('aria-expanded',s.classList.toggle('open'))};
-s.querySelectorAll('li button').forEach(function(b){b.onclick=function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')}});
-function shut(){s.classList.remove('open');t.setAttribute('aria-expanded','false')}
-document.addEventListener('click',function(e){if(!s.contains(e.target))shut()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){shut();if(s.contains(document.activeElement))document.activeElement.blur()}})})()</script>
+<style>/* The Plantify menu, the same one as on plantify.org. If a page is added or renamed there, update the list below too. */
+.pm{position:fixed;inset:0 0 auto;z-index:60;color:#f7f3ec;font:400 17px/1.55 'DM Sans',system-ui,sans-serif;transition:color .28s cubic-bezier(.22,.61,.36,1);pointer-events:none}
+.pm.on-light{color:#1a3a22}
+.pm .is-dark{color:#1a3a22}.pm .is-light{color:#f7f3ec}
+.pm .is-dark,.pm .is-light{transition:color .28s cubic-bezier(.22,.61,.36,1)}
+.pm a,.pm button{pointer-events:auto}
+.pm-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;max-width:1140px;margin:0 auto;padding:50px 32px 0}
+.pm ul{list-style:none;margin:0;padding:0}
+.pm a{color:inherit;text-decoration:none}
+.pm-menu{display:contents}
+.pm-l,.pm-r{display:flex;gap:32px;grid-row:1}
+.pm-l{grid-column:1;justify-content:flex-end;padding-right:58px!important}
+.pm-r{grid-column:3;padding-left:58px!important}
+.pm-logo{grid-column:2;grid-row:1}
+.pm-logo svg{display:block;width:156px;height:auto}
+.pm-l>li,.pm-r>li{position:relative}
+.pm-l>li>a:hover,.pm-r>li>a:hover{opacity:.75}
+.pm li ul{position:absolute;left:-20px;top:100%;min-width:200px;padding:10px 0;border-radius:16px;background:#0e1a10;color:#f7f3ec;font-size:15px;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .2s}
+.pm li:hover>ul,.pm li:focus-within>ul{opacity:1;visibility:visible}
+.pm li ul a{display:block;padding:7px 20px}.pm li ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.pm a:focus-visible,.pm-t:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.pm-t{display:none}
+@media(max-width:991px){
+.pm-in{grid-template-columns:auto 1fr;padding:20px 20px 0}
+.pm-logo{grid-column:1}.pm-logo svg{width:120px}
+.pm-t{display:block;justify-self:end;grid-column:2;grid-row:1;background:none;border:0;color:inherit;padding:8px 4px;min-height:44px;font:400 15px 'DM Sans',sans-serif;cursor:pointer}
+.pm-menu{display:none;grid-column:1/-1;background:#0e1a10;color:#f7f3ec;border-radius:16px;margin-top:16px;padding:16px 24px;max-height:calc(100vh - 120px);overflow:auto;pointer-events:auto}
+.pm.open .pm-menu{display:block}
+.pm-l,.pm-r{display:block;padding:0!important}
+.pm-l>li>a,.pm-r>li>a{display:block;padding:9px 0;font-size:19px}
+.pm li ul{position:static;opacity:1;visibility:visible;padding:0 0 6px 14px;background:none;min-width:0}
+.pm li ul a{padding:5px 0;opacity:.8}
+}
+@media(prefers-reduced-motion:reduce){.pm,.pm *{transition:none!important}}
+
+.pm-top{position:absolute;z-index:-1;left:0;right:0;top:0;height:220px;pointer-events:none;-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,.5) 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 45%,rgba(0,0,0,.5) 70%,transparent 100%)}
+@media(max-width:991px){.pm-top{height:140px}}
+
+.pm a,.pm button,.pm li{font-family:'DM Sans',system-ui,sans-serif;letter-spacing:normal;text-transform:none;line-height:1.55;margin:0}
+.pm a{font-weight:400}.pm button{width:auto;box-shadow:none;border-radius:0}
+
+/* Header photo: 40% dark at the very top. Part of the photo, so it scrolls away with it. */
+.hp-top{position:absolute;z-index:1;left:0;right:0;top:0;height:380px;pointer-events:none;background:linear-gradient(180deg,rgba(14,26,16,.4) 0%,rgba(14,26,16,.396) 12%,rgba(14,26,16,.38) 25%,rgba(14,26,16,.34) 37%,rgba(14,26,16,.248) 50%,rgba(14,26,16,.144) 64%,rgba(14,26,16,.06) 78%,rgba(14,26,16,.014) 90%,rgba(14,26,16,0) 100%)}
+@media(max-width:991px){.hp-top{height:240px}}
+html{scroll-padding-top:120px}@media(max-width:991px){html{scroll-padding-top:90px}}
+
+/* room for the menu above the heading */
+@media(min-width:992px){.hero{min-height:740px}.hero-content{padding-top:180px}}
+</style><script>
+(function () {
+  function start() {
+  if (document.querySelector('.pm')) return;
+  var B = 'https://www.plantify.org/';
+  var L = [
+    ['Our Work', 'what-we-do.html', [['Grow With Us', 'grow-with-us.html'], ['Garden Stewards', 'stewards.html'], ['Purple Tomato', 'purple.html'], ['Hayward Shoreline', 'hayward-eden-shoreline.html'], ['Healthy Soil', 'healthy-soil.html'], ['SoilSHOP', 'soilshop.html']]],
+    ['Paradise', 'paradise-community-garden.html'],
+    ['Stories & Resources', 'autumn-2026-newsletter.html', [['Autumn 2026 Newsletter', 'autumn-2026-newsletter.html'], ['Seed to Salsa Press Release', 'purple-press.html']]],
+    ['About', 'about.html', [['Our Team', 'our-team.html']]],
+    ['Get Involved', 'connect.html'],
+    ['Donate', 'https://givebutter.com/xvSVgS']];
+  var here = 'Hayward Shoreline', TOP = ' target="_top"'; /* links open in the whole window, not inside plantify.org's frame */
+  function a(x) { return '<a href="' + (x[1].indexOf('http') ? B + x[1] : x[1]) + '"' + (/^http/.test(x[1]) ? ' target="_blank" rel="noopener"' : TOP) + (x[0] === here ? ' aria-current="page"' : '') + '>' + x[0].replace('&', '&amp;') + '</a>'; }
+  function li(x) { return '<li>' + a(x) + (x[2] ? '<ul>' + x[2].map(li).join('') + '</ul>' : '') + '</li>'; }
+  var n = document.createElement('header');
+  n.className = 'pm';
+  n.innerHTML = '<nav class="pm-in" aria-label="Main"><a class="pm-logo" href="' + B + '"' + TOP + '><svg xmlns="http://www.w3.org/2000/svg" width="420" height="207" fill="none" aria-label="Plantify" viewBox="0 0 420 207"><path fill="currentColor" d="M323.2 11.5a37 37 0 0 0-7.8 3.2l-5.3 3.6a43 43 0 0 0-9.7 11.5l-2.3 5.1-.8 2.5c-.4 1.5-.7 4-.8 8.5-.2 4.8-.1 5.7.4 5.7q.5 0 3-3.5c1.9-2.6 2.8-3.6 4.1-4.9.5-.6 1.4-1.6 1.8-2.3l4.9-6.6 2-2.6c2.2-3 2.8-3.8 3.2-4.7l2.1-3a100 100 0 0 0 8.3-12.7q-.3-.6-3.1.2m19.3 10.4-1.7.4a31 31 0 0 0-20.3 12.3c-1.9 2.4-1.9 2.5-1.9 2.7l-.4.5a33 33 0 0 0-5.4 15.6l-.3 2.6c-.1 1-.2 14.4-.2 44.6l-.1 43.8a32 32 0 0 1-29.2 30.9l-1.8.3q-.3 0-.3 1.6v1.4h2.8a28 28 0 0 0 17.2-6 40 40 0 0 0 14.5-22.8c.8-4.8.9-7.2.8-42.5l.1-33.6.2-1.4h5.8c5.9 0 6.6-.1 6.8-.7l.2-1.3c.2-1.7.5-1.6-6.7-1.6-4.5 0-6-.1-6.1-.2-.5-.6-.3-13.2.2-15.7l.3-2.1.3-1 .2-.4a33 33 0 0 1 12.4-18.6 32 32 0 0 1 15.9-5.4c1.5 0 1.6-.2 1.6-1.9s-.1-1.7-2.4-1.7zm-68.1 27.5c-.3.3-.3 11.2-.3 56.7q0 35 .2 35.3c.2.7.5.8 1.9.8q1 0 1.4-.3l.4-.3v-34.4l.2-34.5 6.9-.3 6.7-.1v-3.7l-6.6.1c-5.2 0-6.6 0-6.9-.2s-.3-1.1-.4-9.6c0-5.2-.1-9.5-.2-9.6-.2-.3-3-.2-3.3.1m-178 19.3c0 47 .1 72.8.3 73.1q.1.2 1.7.2c1.5 0 1.6 0 1.8-.4.4-.6.5-40.2.3-63.9l-.1-15.6v-5.9h-3.9zm46.7-3a55 55 0 0 0-10.5 2.1q-1.8.5-6.1 3a49 49 0 0 0-12.7 12.3 36 36 0 0 0-5 11.6 51 51 0 0 0-.3 20.1 59 59 0 0 0 2.4 7.4l1.1 2.1 1.1 1.9c.8 1.5 3.2 4.8 4.3 5.9l2.1 2.1 2.9 2.5 2.2 1.7c2.2 1.8 9 4.7 13.5 5.8l2.4.6h5.4a37 37 0 0 0 32.6-16.8l.5 10.1c.1 4.1 0 4 2 4q1.4 0 1.5-.3c.3-.3.4-2.1.4-36L183 70c.3-.4-.2-1.5-.7-1.6a4 4 0 0 0-3.1.3 101 101 0 0 1-.6 13.9 46 46 0 0 0-11.5-11.1 25 25 0 0 0-5.9-3.2l-2.9-1a30 30 0 0 0-5.6-1.2 35 35 0 0 0-9.6-.4m9.1 4.2a30 30 0 0 1 14.2 5.9l1 .6a30 30 0 0 1 11.1 16.1c.4 1.6.4 2.4.5 13.1.1 13.7.1 13.2-2 17.4l-1.2 2.1-1.8 2.4a45 45 0 0 1-10 8.8l-.9.5-2.3 1.1-2.4.8c-4 1.5-6.6 1.9-12.3 2-5.4 0-7.4-.3-11.4-1.8l-2.3-.8a19 19 0 0 1-6.5-3.7 42 42 0 0 1-9.9-11.2l-1.1-1.9-.4-.9c-.4-.8-1.7-5.2-2.4-8.3-.4-1.7-.4-2.3-.4-6.5 0-4.8.1-5.5.9-9 1-4.5 1.2-4.8 2.2-6.3q1-1.5 1.1-2.3.2-1.4 1.8-3.4l1.1-1.5 1.3-1.3q1-.6 1.2-1a16 16 0 0 1 6.2-5.7l1.8-1.2c2.8-2 7.6-3.5 12.2-3.9l2.7-.3a73 73 0 0 1 8 .2m74.1-4.2q-1.4 0-2.3.3l-2.2.4a24 24 0 0 0-5.6 1.6c-.5 0-4 2-7.1 4-1.2.8-5.3 4.7-6.4 6.1l-2.2 3-1.2 1.7c-.3 0-.4-1.3-.4-7.3.1-7.4.3-6.9-1.8-6.9q-1.3 0-1.5.2a1604 1604 0 0 0 0 73c.4.4 2.8.2 3.1-.2a1983 1983 0 0 1 .5-44.9c.1-1.4.2-3.1.4-3.8.5-2.4 1.7-5.7 2.5-7.2l.8-1.5a32 32 0 0 1 12.3-11c.2-.4 3.3-2 4-2l1.7-.5q3.1-1 9.4-.9c4.4.1 5.7.3 8.2 1.1a32 32 0 0 1 21.1 24.9l.5 2.6c.2 1.9.3 5.3.3 22.7 0 17.1.1 20.5.3 20.7.4.3 2.9.3 3.2-.1a1107 1107 0 0 0-.3-45.9l-.5-2.4-.4-1.3-.4-1.3-.8-2.2-.9-2.5c-.4-1-2.6-4.7-4.2-7l-2.9-3.2a29 29 0 0 0-17.8-9.7 52 52 0 0 0-9.4-.5m-180 .1c-1.8.1-5.6.9-7.3 1.5l-2.3.6q-2 .4-7.2 3.9a39 39 0 0 0-11.1 10.7q-.2 0-.2-3.5V68.7l-.5-.2-1.7-.2c-1.1 0-1.3 0-1.5.3s-.3 2-.2 11.3v50.4c-.3 17.3-.3 29.1-.2 30 .3 2 .3 2 1.9 2 1.7 0 2-.2 2-1.3v-16.1l.2-15.7q.3-1 1.7.9a39 39 0 0 0 18.6 13.1l2.1.6 2.6.5a47 47 0 0 0 16.8-.5 28 28 0 0 0 6.6-2.6l3.5-1.5 1.2-.9q2.5-2.2 3.6-2.9c.5-.3 2-1.7 3.4-3 2.2-2.2 2.7-2.8 3.7-4.5l2.1-3.4a36 36 0 0 0 3.2-7.4l.7-3.1a34 34 0 0 0 0-18.8 34 34 0 0 0-5.6-13.1l-1.3-1.8a38 38 0 0 0-15.8-12.3l-2.6-.8-4.9-1.3-2.2-.4c-.9-.2-7.8-.3-9.3-.2m10.8 4.3c1.4.2 5.4 1.4 7 2.1a47 47 0 0 1 8.9 5.7c1.9 1.7 4.8 4.9 5.7 6.3a52 52 0 0 1 5.8 14.6 40 40 0 0 1-4.8 25.6c-1 2-5.3 7-7.1 8.2l-2.7 2a30 30 0 0 1-19.6 6 30 30 0 0 1-16-3.6c-4.1-2-8.7-5.9-11.5-9.4-1.2-1.6-3-4.9-4-7l-.7-1.8V107c0-12.6 0-13.7.9-16.2A30 30 0 0 1 33.6 74l3.2-1.7a38 38 0 0 1 20.3-2.2m336.4-1.6-.6.4v18.7c0 23-.1 26.4-1.1 30.5-.4 1.3-2.3 5.2-3.4 6.9l-.8 1.3a28.4 28.4 0 0 1-34.8 10.1 30 30 0 0 1-13.6-11.6l-.9-1.5a34 34 0 0 1-3.9-14.3 1177 1177 0 0 1-.2-39.9c-.2-.2-2-.3-3-.2q-.8.2-.8.8l.3 21.2c.1 20.8.1 21.6.7 24l.3 1.5.8 2.6.8 2.4a36 36 0 0 0 19.3 18.9 32 32 0 0 0 22.2-.1 34 34 0 0 0 17.7-14.5c.3 0 .4 16 .1 18.4a43 43 0 0 1-1.5 9 44 44 0 0 1-4.8 9.7 36 36 0 0 1-5.7 5.9c-3.4 2.5-3.5 2.6-5.8 3.7a25 25 0 0 1-9.8 2.8c-1.9.3-2.3.4-2.3.7l-.1 1.3q0 1.2.2 1.3.1.3 2.8.1a32 32 0 0 0 25.5-16.4 26 26 0 0 0 2.7-5.6l.4-.9c.8-2 1.8-6.4 2.1-10.5.1-1.3.2-10.5.2-25l.1-37 .1-14.1-.5-.4c-.5-.4-1.9-.5-2.7-.2m-96.4.4c-.3.4-.2 72.5.1 72.8a5 5 0 0 0 3.2.1c.3-.4.4-72.4 0-72.8-.3-.4-3-.4-3.3-.1"/></svg></a><button class="pm-t" type="button" aria-expanded="false">Menu</button><div class="pm-menu"><ul class="pm-l">' + L.slice(0, 3).map(li).join('') + '</ul><ul class="pm-r">' + L.slice(3).map(li).join('') + '</ul></div></nav>';
+  document.body.insertBefore(n, document.body.firstChild);
+  var t = n.querySelector('.pm-t');
+  t.onclick = function () { var o = n.classList.toggle('open'); t.textContent = o ? 'Close' : 'Menu'; t.setAttribute('aria-expanded', o); };
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && n.classList.contains('open')) t.click(); });
+
+  /* Color: like the Webflow build, the menu reads what is under it. That version counted every photo as dark and
+     used one average for the whole menu, so it could vanish over pale photos. This one reads the photo itself,
+     and a link that would be hard to read in the menu's color gets the other one. */
+  var LIGHT = .925, DARK = .036, maps = {}, last = 0;
+  function con(a, b) { return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); }
+  function lin(v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }
+  function col(c) { var m = c && c.match(/rgba?\(([^)]+)\)/); if (!m) return null; var p = m[1].split(/[ ,\/]+/).map(parseFloat); return { a: p.length > 3 ? p[3] : 1, l: .2126 * lin(p[0]) + .7152 * lin(p[1]) + .0722 * lin(p[2]) }; }
+  function grad(b) {
+    var m = b.match(/linear-gradient\((?:([\d.]+)deg, ?)?(.*)\)/); if (!m) return null; var A = m[1] === undefined ? 180 : +m[1];
+    var q = m[2].match(/rgba?\([^)]+\)(?: [\d.]+%)?/g); if (!q) return null;
+    return { A: A, s: q.map(function (x, i) { var c = col(x), p = x.match(/([\d.]+)%$/); c.p = p ? p[1] / 100 : i / (q.length - 1 || 1); return c; }) };
+  }
+  function gat(g, r, x, y) {
+    var f = g.A === 90 ? (x - r.left) / r.width : g.A === 180 ? (y - r.top) / r.height : g.A === 0 ? 1 - (y - r.top) / r.height : .5, s = g.s, i = 0;
+    if (f <= s[0].p) return s[0]; while (i < s.length - 1 && f > s[i + 1].p) i++; if (i === s.length - 1) return s[i];
+    var k = (f - s[i].p) / (s[i + 1].p - s[i].p || 1); return { a: s[i].a + (s[i + 1].a - s[i].a) * k, l: s[i].l + (s[i + 1].l - s[i].l) * k };
+  }
+  function map(src) {
+    if (src in maps) return maps[src];
+        maps[src] = null;
+    var im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = function () {
+      try {
+        var w = 48, h = Math.max(1, Math.round(w * im.naturalHeight / im.naturalWidth)), c = document.createElement('canvas'); c.width = w; c.height = h;
+        var x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h); var p = x.getImageData(0, 0, w, h).data, d = new Float32Array(w * h);
+        for (var i = 0; i < d.length; i++) d[i] = .2126 * lin(p[i * 4]) + .7152 * lin(p[i * 4 + 1]) + .0722 * lin(p[i * 4 + 2]);
+        maps[src] = { w: w, h: h, d: d }; on();
+      } catch (e) { }
+    };
+    im.src = src; return null;
+  }
+  function pix(m, r, x, y, fit, pos) {
+    var W = r.width, H = r.height, s = fit === 'contain' ? Math.min(W / m.w, H / m.h) : Math.max(W / m.w, H / m.h), p = (pos || '50% 50%').split(' ').map(function (v) { return /%/.test(v) ? parseFloat(v) / 100 : .5; });
+    var iw = m.w * s, ih = m.h * s; if (fit === 'fill') { iw = W; ih = H; }
+    var u = (x - r.left - (W - iw) * p[0]) / iw * m.w, v = (y - r.top - (H - ih) * (p[1] === undefined ? .5 : p[1])) / ih * m.h;
+    return m.d[Math.max(0, Math.min(m.h - 1, v | 0)) * m.w + Math.max(0, Math.min(m.w - 1, u | 0))];
+  }
+  var info, hidden;
+  function look(e) {
+    var i = info.get(e); if (i) return i;
+    var c = getComputedStyle(e), o = parseFloat(c.opacity), p = e.parentElement; if (p && p !== document.body && o > 0) o *= look(p).o;
+    i = { o: c.visibility === 'hidden' ? 0 : o, r: e.getBoundingClientRect() };
+    if (e.tagName === 'IMG') { i.m = map(e.currentSrc || e.src); i.f = c.objectFit; i.p = c.objectPosition; i.k = grad(c.maskImage || c.webkitMaskImage || ''); }
+    else {
+      var b = c.backgroundImage; i.c = col(c.backgroundColor);
+      if (b.indexOf('url(') > -1) { i.u = map(b.match(/url\("?([^")]+)/)[1]); i.up = c.backgroundPosition; i.has = 1; } else if (b !== 'none') i.g = grad(b);
+      var q = getComputedStyle(e, '::after'); if (q.content !== 'none' && q.position === 'absolute' && q.backgroundImage !== 'none') i.t = grad(q.backgroundImage);
+    }
+    info.set(e, i); return i;
+  }
+  function at(x, y) {
+    var s = document.elementsFromPoint(x, y).filter(function (e) { return !n.contains(e) && !(e instanceof SVGElement); }), l = 0, left = 1;
+    function lay(L, A) { l += left * A * Math.pow(L, .4545); left *= 1 - A; }
+    /* photos that ignore the mouse are missing from that list */
+    var extra = hidden.filter(function (e) { var r = look(e).r; return x >= r.left && x < r.right && y >= r.top && y < r.bottom && s.indexOf(e) < 0; });
+    if (extra.length) { var k = s.findIndex(function (e) { return e.tagName === 'SECTION' || e.tagName === 'MAIN' || e.tagName === 'BODY'; }); s.splice.apply(s, [k < 0 ? s.length : k, 0].concat(extra)); }
+    s.forEach(function (e, k) { var i = look(e); if (i.t && s.indexOf(e) === k) { var g = gat(i.t, i.r, x, y); lay(g.l, g.a * i.o); } });
+    for (var j = 0; j < s.length && left > .03; j++) {
+      var i = look(s[j]), o = i.o; if (o < .02 || s.indexOf(s[j], j + 1) > 0) continue; /* listed twice: the first is only its overlay */
+      if (s[j].tagName === 'IMG') { if (i.k) o *= gat(i.k, i.r, x, y).a; lay(i.m ? pix(i.m, i.r, x, y, i.f, i.p) : .05, o); continue; }
+      if (s[j].tagName === 'VIDEO') { lay(.1, o); continue; }
+      if (i.has) lay(i.u ? pix(i.u, i.r, x, y, 'cover', i.up) : .05, o); else if (i.g) { var h = gat(i.g, i.r, x, y); lay(h.l, h.a * o); }
+      if (i.c) lay(i.c.l, i.c.a * o);
+    }
+    return Math.pow(l + left, 2.2);
+  }
+  var items = [n.querySelector('.pm-logo'), t].concat([].slice.call(n.querySelectorAll('.pm-l>li>a,.pm-r>li>a')));
+  function apply() {
+    info = new Map(); hidden = [].filter.call(document.images, function (e) { if (n.contains(e)) return false; var r = e.getBoundingClientRect(); return r.bottom > 0 && r.top < 180 && getComputedStyle(e).pointerEvents === 'none'; });
+    var all = [], list = items.map(function (e) {
+      var r = e.getBoundingClientRect(); if (!r.width || (n.classList.contains('open') && e.closest('.pm-menu') && innerWidth < 992)) return null;
+      var v = []; [.05, .28, .5, .72, .95].forEach(function (a) { [.3, .7].forEach(function (b) { v.push(at(r.left + r.width * a, r.top + r.height * b)); }); });
+      var m = Math.pow(v.reduce(function (p, q) { return p + Math.pow(q, .4545); }, 0) / v.length, 2.2); all.push(m); return { e: e, v: v, m: m };
+    }).filter(Boolean);
+    if (!all.length) return;
+    var avg = all.reduce(function (p, q) { return p + q; }, 0) / all.length, cut = last ? .22 : .33; last = avg > cut ? 1 : 0;
+    n.classList.toggle('on-light', !!last);
+    var h = document.querySelector('.hero').getBoundingClientRect(), hero = h.bottom > 90; /* always light over the header photo */
+    list.forEach(function (i) {
+      var m = i.m, d = con(m, DARK), l = con(m, LIGHT), dark = hero ? 0 : last ? (l > d * 1.3 ? 0 : 1) : (d > l * 2 ? 1 : 0);
+      i.e.classList.toggle('is-dark', !!dark); i.e.classList.toggle('is-light', !dark);
+    });
+  }
+  var bl = document.createElement('div'); bl.className = 'pm-top'; n.insertBefore(bl, n.firstChild); /* the blur */
+  var tick = false;
+  /* the yellow bar stays above the menu until it has scrolled away */
+  var bar = document.querySelector('.ready-bar');
+  function place() { n.style.top = Math.max(0, bar.getBoundingClientRect().bottom) + 'px'; }
+  addEventListener('scroll', place, { passive: true }); addEventListener('resize', place); addEventListener('load', place); place();
+  function on() { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; apply(); }); } }
+  addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); addEventListener('load', on); setInterval(on, 700); on();
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
+</script>
 
 <a class="ready-bar" href="https://plantifysociety.github.io/ready/"><strong>Ready for El Niño?</strong><span class="more">Live weather alerts, road closures, shelters and sandbags.</span><span class="go">Open the storm safety guide ↗</span></a>
 
 <header class="hero" id="top">
-  <img class="photo" src="assets/hero.jpg" width="391" height="192" alt="Neighbors and a child walking a shoreline path beside the marsh">
+  <img class="photo" src="assets/hero.jpg" width="391" height="192" alt="Neighbors and a child walking a shoreline path beside the marsh"><div class="hp-top"></div>
 
       <!--
       HAND-DRAWN DOODLE SHOREBIRDS (3-frame flipbook tied strictly to scroll).
