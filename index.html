@@ -824,7 +824,8 @@ html{scroll-padding-top:120px}@media(max-width:991px){html{scroll-padding-top:90
   function on() { if (!tick) { tick = true; requestAnimationFrame(function () { tick = false; apply(); }); } }
   addEventListener('scroll', on, { passive: true }); addEventListener('resize', on); addEventListener('load', on); setInterval(on, 700); on();
   }
-  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+  /* wait for the page: the menu needs the yellow bar and the photo below */
+  if (document.readyState !== 'loading') start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 </script>
 
